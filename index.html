@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#191817">
+<meta name="description" content="MULHIMUN INTERNATIONAL | Humanitarian Aid and Community Development">
+<title>MULHIMUN INTERNATIONAL | ملهمون</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--dark:#191817;
+--dark2:#24221f;
+--cream:#f7f5ef;
+--white:#fff;
+--gold:#c9a45c;
+--gold2:#e4cc98;
+--muted:#817e77;
+--line:rgba(255,255,255,.14);
+--font:'Cairo',sans-serif;
+--transition:.4s cubic-bezier(.2,.7,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--dark);font-family:var(--font);overflow-x:hidden}
+body.en{font-family:'Manrope',sans-serif}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+img{display:block;width:100%;object-fit:cover}
+.container{width:min(1240px,90%);margin:auto}
+section{position:relative}
+.section{padding:105px 0}
+.tag{font-size:11px;font-weight:900;color:#a37f3e;letter-spacing:3px}
+.heading{font-size:clamp(31px,4.3vw,54px);line-height:1.5;font-weight:900;margin:13px 0 22px}
+.heading span{color:var(--gold)}
+.description{color:var(--muted);font-size:14px;line-height:2.2;max-width:680px}
+
+/* LOADER */
+.loader{position:fixed;inset:0;background:var(--dark);z-index:9999;display:grid;place-items:center;transition:.7s}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-name{color:white;font:900 27px Manrope;letter-spacing:4px}
+.loader-name span{color:var(--gold)}
+
+/* HEADER */
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;color:white;border-bottom:1px solid #ffffff20;transition:var(--transition)}
+header.scrolled{background:#191817f5;backdrop-filter:blur(18px)}
+.navbar{min-height:86px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font:900 20px Manrope;letter-spacing:1px;white-space:nowrap}
+.brand-symbol{width:40px;height:40px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);transform:rotate(45deg)}
+.brand-symbol span{transform:rotate(-45deg);font-size:19px}
+.brand-name span,.footer-brand span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:12px;font-weight:700;color:#e8e6e1;transition:.3s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.lang-btn{color:white;background:none;border:1px solid #ffffff66;padding:8px 14px;font-size:11px}
+.menu-btn{display:none;color:white;background:none;border:0;font-size:27px}
+
+/* HERO */
+.hero{
+min-height:760px;height:100svh;max-height:950px;
+position:relative;display:flex;align-items:center;color:white;
+background:linear-gradient(90deg,#121110df,#12111048),
+url('https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=2200&q=90') center/cover;
+overflow:hidden
+}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#191817 0%,transparent 45%)}
+.hero-content{position:relative;z-index:2;padding-top:100px;max-width:850px}
+.eyebrow{color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:4px;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:35px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(45px,7.5vw,94px);line-height:1.35;font-weight:900;margin:28px 0;letter-spacing:-2px}
+.hero h1 span{color:var(--gold2)}
+.hero-description{max-width:620px;color:#e3e0da;font-size:16px;line-height:2.2}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 27px;font-size:12px;font-weight:800;transition:var(--transition)}
+.btn-gold{background:var(--gold);color:#191817}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-4px)}
+.btn-light{border:1px solid #ffffff88;color:white}
+.btn-light:hover{background:white;color:var(--dark)}
+.hero-bottom{position:absolute;z-index:2;bottom:45px;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;color:#d4d0c8;font-size:10px;letter-spacing:2px}
+.scroll-line{display:inline-flex;align-items:center;gap:12px}
+.scroll-line:before{content:"";width:45px;height:1px;background:var(--gold)}
+
+/* ABOUT */
+.about{background:white}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:85px;align-items:center}
+.about-image{position:relative}
+.about-image img{height:510px}
+.image-caption{position:absolute;bottom:-25px;left:-25px;background:var(--dark);color:white;padding:22px 28px;min-width:220px}
+.image-caption strong{color:var(--gold2);font-size:27px;display:block}
+.image-caption small{font-size:10px;color:#ccc}
+.about-content{padding:25px 0}
+.about-content .description{margin-top:15px}
+.text-link{display:inline-flex;gap:12px;align-items:center;margin-top:28px;color:#99753c;font-size:12px;font-weight:900;border-bottom:1px solid var(--gold);padding-bottom:8px}
+
+/* IMPACT COUNTERS */
+.impact{background:var(--dark);color:white;padding:70px 0}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.impact-item{text-align:center;border-inline-end:1px solid var(--line)}
+.impact-item:last-child{border:0}
+.impact-number{font:900 50px Manrope;color:var(--gold2);line-height:1.4;direction:ltr;unicode-bidi:isolate}
+.impact-label{font-size:12px;color:#c5c1b9;margin-top:5px}
+
+/* FOCUS */
+.focus{background:var(--cream)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px}
+.focus-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #dedbd3;border-inline-start:1px solid #dedbd3}
+.focus-card{min-height:260px;padding:35px;border-inline-end:1px solid #dedbd3;border-bottom:1px solid #dedbd3;transition:var(--transition)}
+.focus-card:hover{background:white;transform:translateY(-5px);box-shadow:0 15px 40px #00000009}
+.focus-icon{color:#ad8745;font-size:27px;margin-bottom:30px}
+.focus-card h3{font-size:19px;margin-bottom:12px}
+.focus-card p{font-size:12px;line-height:2;color:var(--muted)}
+
+/* PROJECTS */
+.projects{background:white}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.project-card{transition:var(--transition)}
+.project-image{height:300px;overflow:hidden;position:relative;background:#ddd}
+.project-image img{height:100%;transition:.8s}
+.project-card:hover img{transform:scale(1.08)}
+.project-content{padding:23px 0}
+.project-type{color:#a47e3d;font-size:10px;font-weight:900;letter-spacing:1px}
+.project-content h3{font-size:20px;margin:9px 0}
+.project-content p{font-size:12px;color:var(--muted);line-height:2}
+.project-number{position:absolute;top:15px;right:15px;background:var(--gold);color:var(--dark);padding:7px 13px;font-size:11px;font-weight:900}
+
+/* MOWJAH */
+.mowjah{padding:110px 0;background:#1e1234;color:white;overflow:hidden}
+.mowjah:before{content:"";position:absolute;width:650px;height:650px;border:1px solid #ffffff12;border-radius:50%;top:-320px;left:-150px;box-shadow:0 0 0 70px #ffffff05,0 0 0 140px #ffffff04}
+.mowjah-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.mowjah-logo{font:900 clamp(50px,7vw,82px) Manrope;letter-spacing:3px}
+.mowjah-logo span{color:#a68bff}
+.mowjah .tag{color:#b9a5ff}
+.mowjah .heading{color:white}
+.mowjah .heading span{color:#b9a5ff}
+.mowjah .description{color:#c7bfd7}
+.mowjah-image{height:440px;position:relative}
+.mowjah-image img{height:100%;border:1px solid #ffffff25}
+.mowjah-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #a68bff;z-index:-1}
+.mowjah .btn{margin-top:30px;background:#9b7cff;color:white}
+.mowjah .btn:hover{background:#b5a3ff}
+
+/* GALLERY */
+.gallery{background:#f0eee8}
+.gallery-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:220px 220px;gap:13px}
+.gallery-grid img{height:100%;width:100%}
+.gallery-grid .gallery-large{grid-row:span 2}
+.gallery-item{overflow:hidden}
+.gallery-item img{transition:.7s}
+.gallery-item:hover img{transform:scale(1.06)}
+
+/* MOVING PARTNERS */
+.partners{background:white;overflow:hidden}
+.partner-heading{text-align:center}
+.partner-heading .description{margin:0 auto}
+.partner-window{overflow:hidden;margin-top:55px;position:relative}
+.partner-window:before,.partner-window:after{content:"";position:absolute;top:0;bottom:0;width:90px;z-index:2;pointer-events:none}
+.partner-window:before{right:0;background:linear-gradient(to left,white,transparent)}
+.partner-window:after{left:0;background:linear-gradient(to right,white,transparent)}
+.partner-track{display:flex;width:max-content;gap:22px;animation:partnerMove 27s linear infinite}
+.partner-window:hover .partner-track{animation-play-state:paused}
+.partner-group{display:flex;gap:22px;align-items:center}
+.partner{
+height:105px;min-width:220px;padding:20px 28px;
+border:1px solid #e9e6df;background:#fff;
+display:flex;align-items:center;justify-content:center;
+gap:12px;color:#555149;font:800 17px Manrope;
+white-space:nowrap;transition:.3s
+}
+.partner:hover{border-color:var(--gold);transform:translateY(-5px)}
+.partner-mark{width:35px;height:35px;border:1px solid var(--gold);display:grid;place-items:center;color:#a47e3d;font:900 15px Manrope}
+@keyframes partnerMove{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* CTA */
+.cta{padding:85px 0;background:var(--gold);color:var(--dark);text-align:center}
+.cta h2{font-size:clamp(30px,5vw,48px);font-weight:900}
+.cta p{font-size:14px;margin:12px 0 25px}
+.cta .btn{background:var(--dark);color:white}
+
+/* FOOTER */
+footer{background:#191817;color:white;padding:75px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:35px;padding-bottom:50px}
+.footer-brand{font:900 24px Manrope;letter-spacing:2px}
+.footer-grid p{font-size:12px;color:#aaa69d;line-height:2.2;margin-top:15px;max-width:320px}
+.footer-grid h4{color:var(--gold2);font-size:13px;margin-bottom:18px}
+.footer-links{display:grid;gap:12px}
+.footer-links a{font-size:12px;color:#aaa69d;transition:.3s}
+.footer-links a:hover{color:white}
+.footer-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:10px;color:#89857e}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s,transform .8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.delay-1{transition-delay:.12s}
+.delay-2{transition-delay:.24s}
+.delay-3{transition-delay:.36s}
+body.en .image-caption{left:auto;right:-25px}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+.nav-links{gap:13px}
+.nav-links a{font-size:10px}
+.about-grid{gap:45px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.mowjah-grid{gap:40px}
+}
+@media(max-width:700px){
+.navbar{min-height:74px}
+.brand{font-size:17px}
+.brand-symbol{width:35px;height:35px}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:74px;right:0;left:0;background:#191817;padding:25px 6%;flex-direction:column;align-items:stretch;gap:17px}
+.nav-links.open{display:flex}
+.nav-links a{font-size:13px}
+.hero{min-height:700px;height:90svh}
+.hero-content{padding-top:70px}
+.hero h1{font-size:48px}
+.hero-description{font-size:14px}
+.hero-bottom{bottom:25px;font-size:9px}
+.section{padding:75px 0}
+.about-grid,.mowjah-grid{grid-template-columns:1fr}
+.about-image img{height:330px}
+.image-caption{left:10px;bottom:-15px}
+.section-top{display:block}
+.impact-grid{grid-template-columns:1fr 1fr;gap:35px 10px}
+.impact-item:nth-child(2){border:0}
+.impact-number{font-size:38px}
+.focus-grid{grid-template-columns:1fr 1fr}
+.focus-card{padding:23px;min-height:230px}
+.focus-card h3{font-size:16px}
+.projects-grid{grid-template-columns:1fr}
+.project-image{height:270px}
+.mowjah-image{height:300px;margin:15px}
+.mowjah-logo{font-size:53px}
+.gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:180px 180px 180px}
+.gallery-grid .gallery-large{grid-row:span 2}
+.partner{min-width:190px;height:90px;font-size:15px}
+.partner-window:before,.partner-window:after{width:35px}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:430px){
+.hero h1{font-size:41px}
+.focus-grid{grid-template-columns:1fr}
+.focus-card{min-height:unset}
+.footer-grid{grid-template-columns:1fr}
+.hero-bottom .hero-location{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div class="loader" id="loader">
+<div class="loader-name">MULHI<span>MUN</span></div>
+</div>
+
+<header id="header">
+<div class="container navbar">
+<a href="#home" class="brand">
+<div class="brand-symbol"><span>M</span></div>
+<div class="brand-name">MULHI<span>MUN</span></div>
+</a>
+<nav class="nav-links" id="navLinks">
+<a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+<a href="#about" data-ar="من نحن" data-en="About">من نحن</a>
+<a href="#focus" data-ar="مجالات العمل" data-en="Our Focus">مجالات العمل</a>
+<a href="#projects" data-ar="مشاريعنا" data-en="Projects">مشاريعنا</a>
+<a href="#mowjah" data-ar="موجّه" data-en="Mowjah">موجّه</a>
+<a href="#partners" data-ar="شركاؤنا" data-en="Partners">شركاؤنا</a>
+<a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+</nav>
+<div class="nav-actions">
+<button class="lang-btn" id="langBtn" onclick="toggleLanguage()">EN</button>
+<button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content reveal">
+<div class="eyebrow">MULHIMUN INTERNATIONAL</div>
+<h1 id="heroTitle">نؤمن بالإنسان،<br>ونصنع <span>أثراً للمستقبل.</span></h1>
+<p class="hero-description" id="heroDesc">منظمة إنسانية وتنموية تعمل على تمكين المجتمعات، ودعم الشباب، وصناعة فرص حقيقية للتغيير والتنمية المستدامة.</p>
+<div class="hero-actions">
+<a href="#about" class="btn btn-gold" data-ar="اكتشف ملهمون ↗" data-en="Discover Mulhimun ↗">اكتشف ملهمون ↗</a>
+<a href="#projects" class="btn btn-light" data-ar="استكشف مشاريعنا" data-en="Explore Our Projects">استكشف مشاريعنا</a>
+</div>
+</div>
+</div>
+<div class="hero-bottom">
+<span class="scroll-line" data-ar="اكتشف قصتنا" data-en="DISCOVER OUR STORY">اكتشف قصتنا</span>
+<span class="hero-location">IRAQ · COMMUNITY · IMPACT</span>
+</div>
+</section>
+
+<section class="section about" id="about">
+<div class="container about-grid">
+<div class="about-image reveal">
+<img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1100&q=85" alt="Community development">
+<div class="image-caption"><strong>2024</strong><small data-ar="بداية رحلة ملهمون" data-en="The beginning of our journey">بداية رحلة ملهمون</small></div>
+</div>
+<div class="about-content reveal delay-1">
+<div class="tag">WHO WE ARE</div>
+<h2 class="heading" id="aboutTitle">نحن نؤمن أن <span>التغيير يبدأ بالإنسان.</span></h2>
+<p class="description" id="aboutDesc">ملهمون منظمة إنسانية وتنموية تسعى إلى إحداث تغيير إيجابي ومستدام. نعمل على دعم المبادرات الإنسانية، وتمكين الشباب، وتعزيز المشاركة المجتمعية، وبناء الشراكات التي تساهم في تطوير المجتمعات.</p>
+<a href="#focus" class="text-link" data-ar="اكتشف رؤيتنا ومجالات عملنا ↗" data-en="Explore our vision and focus ↗">اكتشف رؤيتنا ومجالات عملنا ↗</a>
+</div>
+</div>
+</section>
+
+<section class="impact">
+<div class="container impact-grid">
+<div class="impact-item reveal">
+<div class="impact-number" data-target="50" data-suffix="+">0</div>
+<div class="impact-label" data-ar="متطوع ومتطوعة" data-en="Volunteers">متطوع ومتطوعة</div>
+</div>
+<div class="impact-item reveal delay-1">
+<div class="impact-number" data-target="10" data-suffix="+">0</div>
+<div class="impact-label" data-ar="أعضاء إداريون" data-en="Administrative Members">أعضاء إداريون</div>
+</div>
+<div class="impact-item reveal delay-2">
+<div class="impact-number" data-target="18" data-suffix="">0</div>
+<div class="impact-label" data-ar="محافظة ضمن رؤيتنا الوطنية" data-en="Governorates in our national vision">محافظة ضمن رؤيتنا الوطنية</div>
+</div>
+<div class="impact-item reveal delay-3">
+<div class="impact-number" data-target="2024" data-suffix="">0</div>
+<div class="impact-label" data-ar="عام التأسيس" data-en="Year Established">عام التأسيس</div>
+</div>
+</div>
+</section>
+
+<section class="section focus" id="focus">
+<div class="container">
+<div class="section-top reveal">
+<div>
+<div class="tag">OUR FOCUS</div>
+<h2 class="heading" data-ar="مجالات نصنع من خلالها <span>الأثر.</span>" data-en="Where we create <span>lasting impact.</span>">مجالات نصنع من خلالها <span>الأثر.</span></h2>
+</div>
+<p class="description" data-ar="نعمل عبر مسارات متعددة لتعزيز قدرات الأفراد والمجتمعات وفتح آفاق جديدة للتنمية." data-en="We work across different fields to empower people, strengthen communities and open new paths for development.">نعمل عبر مسارات متعددة لتعزيز قدرات الأفراد والمجتمعات وفتح آفاق جديدة للتنمية.</p>
+</div>
+<div class="focus-grid">
+<article class="focus-card reveal"><div class="focus-icon">✳</div><h3 data-ar="التنمية المجتمعية" data-en="Community Development">التنمية المجتمعية</h3><p data-ar="تعزيز المشاركة المجتمعية ودعم المبادرات المحلية وصناعة تغيير مستدام." data-en="Strengthening community participation and supporting local initiatives for sustainable change.">تعزيز المشاركة المجتمعية ودعم المبادرات المحلية وصناعة تغيير مستدام.</p></article>
+<article class="focus-card reveal delay-1"><div class="focus-icon">◈</div><h3 data-ar="تمكين الشباب" data-en="Youth Empowerment">تمكين الشباب</h3><p data-ar="خلق فرص للتعلم والمشاركة وتطوير المهارات والقيادات الشابة." data-en="Creating opportunities for learning, participation and youth leadership.">خلق فرص للتعلم والمشاركة وتطوير المهارات والقيادات الشابة.</p></article>
+<article class="focus-card reveal delay-2"><div class="focus-icon">♡</div><h3 data-ar="المساعدات الإنسانية" data-en="Humanitarian Aid">المساعدات الإنسانية</h3><p data-ar="تنفيذ مبادرات إنسانية تستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً." data-en="Delivering humanitarian initiatives responding to vulnerable communities.">تنفيذ مبادرات إنسانية تستجيب لاحتياجات الأسر والفئات الأكثر احتياجاً.</p></article>
+<article class="focus-card reveal"><div class="focus-icon">◎</div><h3 data-ar="الحوار وبناء السلام" data-en="Dialogue & Peacebuilding">الحوار وبناء السلام</h3><p data-ar="تعزيز ثقافة التعايش والاحترام ومواجهة خطاب الكراهية." data-en="Promoting coexistence, mutual respect and countering hate speech.">تعزيز ثقافة التعايش والاحترام ومواجهة خطاب الكراهية.</p></article>
+<article class="focus-card reveal delay-1"><div class="focus-icon">✧</div><h3 data-ar="التعليم وبناء القدرات" data-en="Education & Capacity Building">التعليم وبناء القدرات</h3><p data-ar="تطوير المهارات وتوفير فرص التدريب والتعلم وبناء القدرات." data-en="Developing skills and expanding access to training and learning.">تطوير المهارات وتوفير فرص التدريب والتعلم وبناء القدرات.</p></article>
+<article class="focus-card reveal delay-2"><div class="focus-icon">⌁</div><h3 data-ar="الإعلام والتواصل" data-en="Media & Communication">الإعلام والتواصل</h3><p data-ar="توظيف الإعلام والمحتوى الهادف لنشر المعرفة وإيصال أصوات المجتمع." data-en="Using meaningful media and content to share knowledge and amplify community voices.">توظيف الإعلام والمحتوى الهادف لنشر المعرفة وإيصال أصوات المجتمع.</p></article>
+</div>
+</div>
+</section>
+
+<section class="section projects" id="projects">
+<div class="container">
+<div class="section-top reveal">
+<div><div class="tag">OUR INITIATIVES</div><h2 class="heading" data-ar="من الفكرة إلى <span>الأثر.</span>" data-en="From ideas to <span>impact.</span>">من الفكرة إلى <span>الأثر.</span></h2></div>
+<p class="description" data-ar="مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية." data-en="Initiatives and projects reflecting our commitment to humanitarian action and community development.">مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية.</p>
+</div>
+<div class="projects-grid">
+<article class="project-card reveal"><div class="project-image"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85" alt="Ramadan food assistance"><span class="project-number">01</span></div><div class="project-content"><div class="project-type">HUMANITARIAN INITIATIVE</div><h3 data-ar="خيرات رمضان" data-en="Ramadan Food Initiative">خيرات رمضان</h3><p data-ar="مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان." data-en="A humanitarian initiative supporting families through Ramadan food basket distributions.">مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان.</p></div></article>
+<article class="project-card reveal delay-1"><div class="project-image"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Eid clothing initiative"><span class="project-number">02</span></div><div class="project-content"><div class="project-type">COMMUNITY INITIATIVE</div><h3 data-ar="كسوة العيد" data-en="Eid Clothing Initiative">كسوة العيد</h3><p data-ar="مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل." data-en="A community initiative bringing joy to children and promoting solidarity.">مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل.</p></div></article>
+<article class="project-card reveal delay-2"><div class="project-image"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Youth empowerment"><span class="project-number">03</span></div><div class="project-content"><div class="project-type">YOUTH DEVELOPMENT</div><h3 data-ar="مبادرات الشباب" data-en="Youth Initiatives">مبادرات الشباب</h3><p data-ar="مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم." data-en="Spaces and opportunities for young people to learn, participate and grow.">مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم.</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="section mowjah" id="mowjah">
+<div class="container mowjah-grid">
+<div class="reveal">
+<div class="tag">A MULHIMUN INITIATIVE</div>
+<div class="mowjah-logo">MOW<span>JAH.</span></div>
+<h2 class="heading" data-ar="مساحة للحوار، <span>ومنصة للأفكار.</span>" data-en="A space for dialogue, <span>a platform for ideas.</span>">مساحة للحوار، <span>ومنصة للأفكار.</span></h2>
+<p class="description" data-ar="موجّه منصة إعلامية شبابية تجمع بين البودكاست والحلقات المصورة والحوارات والفعاليات والمؤتمرات والتدريبات والمحتوى المعرفي. مساحة لبناء الوعي وتعزيز الحوار ومواجهة خطاب الكراهية." data-en="Mowjah is a youth media platform bringing together podcasts, filmed episodes, dialogues, events, conferences, training and knowledge content. A space for awareness, dialogue and countering hate speech.">موجّه منصة إعلامية شبابية تجمع بين البودكاست والحلقات المصورة والحوارات والفعاليات والمؤتمرات والتدريبات والمحتوى المعرفي. مساحة لبناء الوعي وتعزيز الحوار ومواجهة خطاب الكراهية.</p>
+<a href="mowjah/index.html" class="btn" data-ar="اكتشف عالم موجّه ↗" data-en="Explore Mowjah ↗">اكتشف عالم موجّه ↗</a>
+</div>
+<div class="mowjah-image reveal delay-1"><img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1100&q=85" alt="Youth dialogue and media"></div>
+</div>
+</section>
+
+<section class="section gallery">
+<div class="container">
+<div class="section-top reveal">
+<div><div class="tag">OUR MOMENTS</div><h2 class="heading" data-ar="لحظات من <span>رحلتنا.</span>" data-en="Moments from <span>our journey.</span>">لحظات من <span>رحلتنا.</span></h2></div>
+<p class="description" data-ar="من العمل الميداني إلى اللقاءات المجتمعية، كل لحظة تحمل قصة أثر." data-en="From fieldwork to community gatherings, every moment tells a story of impact.">من العمل الميداني إلى اللقاءات المجتمعية، كل لحظة تحمل قصة أثر.</p>
+</div>
+<div class="gallery-grid">
+<div class="gallery-item gallery-large reveal"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1100&q=85" alt="Community work"></div>
+<div class="gallery-item reveal delay-1"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=700&q=85" alt="Community"></div>
+<div class="gallery-item reveal delay-2"><img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=700&q=85" alt="Youth"></div>
+<div class="gallery-item reveal delay-1"><img src="https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?auto=format&fit=crop&w=700&q=85" alt="Teamwork"></div>
+<div class="gallery-item reveal delay-2"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=700&q=85" alt="Events"></div>
+</div>
+</div>
+</section>
+
+<section class="section partners" id="partners">
+<div class="container">
+<div class="partner-heading reveal">
+<div class="tag">PARTNERSHIPS</div>
+<h2 class="heading" data-ar="معاً نصنع <span>أثراً أكبر.</span>" data-en="Together, we create <span>greater impact.</span>">معاً نصنع <span>أثراً أكبر.</span></h2>
+<p class="description" data-ar="نؤمن بقوة التعاون والشراكات في تحقيق التنمية والتغيير الإيجابي." data-en="We believe in the power of collaboration and partnerships to achieve positive change.">نؤمن بقوة التعاون والشراكات في تحقيق التنمية والتغيير الإيجابي.</p>
+</div>
+
+<div class="partner-window reveal">
+<div class="partner-track">
+<div class="partner-group">
+<div class="partner"><span class="partner-mark">P</span> PEOPLE IN NEED</div>
+<div class="partner"><span class="partner-mark">W</span> WEO</div>
+<div class="partner"><span class="partner-mark">EU</span> EUROPEAN UNION</div>
+<div class="partner"><span class="partner-mark">Y</span> YOUTH HUB</div>
+</div>
+<div class="partner-group" aria-hidden="true">
+<div class="partner"><span class="partner-mark">P</span> PEOPLE IN NEED</div>
+<div class="partner"><span class="partner-mark">W</span> WEO</div>
+<div class="partner"><span class="partner-mark">EU</span> EUROPEAN UNION</div>
+<div class="partner"><span class="partner-mark">Y</span> YOUTH HUB</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container reveal">
+<h2 data-ar="التغيير يبدأ بخطوة." data-en="Change begins with a step.">التغيير يبدأ بخطوة.</h2>
+<p data-ar="كن جزءاً من رحلة ملهمون في صناعة أثر إيجابي ومستدام." data-en="Be part of Mulhimun's journey towards lasting positive impact.">كن جزءاً من رحلة ملهمون في صناعة أثر إيجابي ومستدام.</p>
+<a href="mailto:mulhimonorganization@gmail.com" class="btn" data-ar="تواصل مع ملهمون ↗" data-en="Connect with Mulhimun ↗">تواصل مع ملهمون ↗</a>
+</div>
+</section>
+</main>
+
+<footer id="contact">
+<div class="container">
+<div class="footer-grid">
+<div><div class="footer-brand">MULHI<span>MUN</span></div><p data-ar="منظمة ملهمون للمساعدات الإنسانية والتنمية المجتمعية. نؤمن بالإنسان ونعمل من أجل مستقبل أفضل." data-en="Mulhimun for Humanitarian Aid and Community Development. We believe in people and work towards a better future.">منظمة ملهمون للمساعدات الإنسانية والتنمية المجتمعية. نؤمن بالإنسان ونعمل من أجل مستقبل أفضل.</p></div>
+<div><h4 data-ar="استكشف" data-en="Explore">استكشف</h4><div class="footer-links"><a href="#about" data-ar="من نحن" data-en="About Us">من نحن</a><a href="#focus" data-ar="مجالات العمل" data-en="Our Focus">مجالات العمل</a><a href="#projects" data-ar="مشاريعنا" data-en="Our Projects">مشاريعنا</a><a href="#mowjah">MOWJAH</a></div></div>
+<div><h4 data-ar="تواصل معنا" data-en="Contact">تواصل معنا</h4><div class="footer-links"><a href="mailto:mulhimonorganization@gmail.com">Email</a><a href="https://instagram.com/mulhimonorganization" target="_blank" rel="noopener">Instagram</a><a href="https://instagram.com/mulhimon_team" target="_blank" rel="noopener">Mulhimun Team</a></div></div>
+<div><h4 data-ar="مبادراتنا" data-en="Initiatives">مبادراتنا</h4><div class="footer-links"><a href="#projects" data-ar="المساعدات الإنسانية" data-en="Humanitarian Aid">المساعدات الإنسانية</a><a href="#projects" data-ar="تمكين الشباب" data-en="Youth Empowerment">تمكين الشباب</a><a href="mowjah/index.html">Mowjah Platform</a></div></div>
+</div>
+<div class="footer-bottom"><span>© 2026 MULHIMUN INTERNATIONAL</span><span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></div>
+</div>
+</footer>
+
+<script>
+/* LOADER */
+window.addEventListener('load',()=>{
+setTimeout(()=>document.getElementById('loader').classList.add('hide'),500);
+});
+
+/* HEADER */
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{
+header.classList.toggle('scrolled',window.scrollY>40);
+});
+
+/* MOBILE MENU */
+function toggleMenu(){
+document.getElementById('navLinks').classList.toggle('open');
+}
+document.querySelectorAll('.nav-links a').forEach(link=>{
+link.addEventListener('click',()=>{
+document.getElementById('navLinks').classList.remove('open');
+});
+});
+
+/* LANGUAGE */
+let currentLanguage='ar';
+function toggleLanguage(){
+currentLanguage=currentLanguage==='ar'?'en':'ar';
+const isEnglish=currentLanguage==='en';
+document.documentElement.lang=currentLanguage;
+document.documentElement.dir=isEnglish?'ltr':'rtl';
+document.body.classList.toggle('en',isEnglish);
+
+document.querySelectorAll('[data-ar]').forEach(element=>{
+element.innerHTML=isEnglish?element.dataset.en:element.dataset.ar;
+});
+
+document.getElementById('langBtn').textContent=isEnglish?'AR':'EN';
+
+document.getElementById('heroTitle').innerHTML=isEnglish
+?'We believe in people,<br>creating <span>impact for tomorrow.</span>'
+:'نؤمن بالإنسان،<br>ونصنع <span>أثراً للمستقبل.</span>';
+
+document.getElementById('heroDesc').textContent=isEnglish
+?'A humanitarian and development organization empowering communities, supporting youth and creating opportunities for sustainable change.'
+:'منظمة إنسانية وتنموية تعمل على تمكين المجتمعات، ودعم الشباب، وصناعة فرص حقيقية للتغيير والتنمية المستدامة.';
+
+document.getElementById('aboutTitle').innerHTML=isEnglish
+?'We believe that <span>change starts with people.</span>'
+:'نحن نؤمن أن <span>التغيير يبدأ بالإنسان.</span>';
+
+document.getElementById('aboutDesc').textContent=isEnglish
+?'Mulhimun is a humanitarian and development organization working towards positive and sustainable change through humanitarian initiatives, youth empowerment, community participation and partnerships.'
+:'ملهمون منظمة إنسانية وتنموية تسعى إلى إحداث تغيير إيجابي ومستدام. نعمل على دعم المبادرات الإنسانية، وتمكين الشباب، وتعزيز المشاركة المجتمعية، وبناء الشراكات التي تساهم في تطوير المجتمعات.';
+}
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
+
+/* COUNT UP NUMBERS */
+const counters=document.querySelectorAll('.impact-number');
+let countersStarted=false;
+
+function startCounters(){
+if(countersStarted)return;
+countersStarted=true;
+
+counters.forEach(counter=>{
+const target=Number(counter.dataset.target);
+const suffix=counter.dataset.suffix||'';
+const duration=1800;
+const start=performance.now();
+
+function update(now){
+const progress=Math.min((now-start)/duration,1);
+const eased=1-Math.pow(1-progress,4);
+const number=Math.floor(target*eased);
+counter.textContent=number.toLocaleString('en-US')+suffix;
+
+if(progress<1){
+requestAnimationFrame(update);
+}else{
+counter.textContent=target.toLocaleString('en-US')+suffix;
+}
+}
+requestAnimationFrame(update);
+});
+}
+
+const impactObserver=new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+startCounters();
+impactObserver.disconnect();
+}
+});
+},{threshold:.35});
+
+impactObserver.observe(document.querySelector('.impact'));
+</script>
+</body>
+  </html>
