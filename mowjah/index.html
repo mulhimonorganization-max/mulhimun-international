@@ -118,7 +118,18 @@
     .manifesto p { max-width: 650px; margin: 22px 0 30px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 2.2; }
     .manifesto .button { color: var(--ink); background: var(--lime); }
     .content-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-    .content-card { display: flex; flex-direction: column; min-height: 320px; padding: 26px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); transition: transform .25s ease, background .25s ease; }
+    .content-card { display: flex; flex-direction: column; min-height: 390px; padding: 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+    .content-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(31,0,61,.10); }
+    .content-art { position: relative; min-height: 205px; overflow: hidden; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg,#4B0091,#1F003D); color: #fff; }
+    .content-art::before,.content-art::after { content: ""; position: absolute; width: 72%; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; }
+    .content-art::after { width: 52%; border-style: dashed; transform: rotate(28deg); }
+    .content-art svg { position: absolute; width: 88%; height: 88%; }
+    .content-art svg path { fill: none; stroke: #fff; stroke-width: 2.2; opacity: .88; }
+    .content-art strong { position: relative; z-index: 1; font: 800 34px var(--font-en); letter-spacing: -.08em; }
+    .content-card:nth-child(2) .content-art { background: linear-gradient(145deg,#6f39b3,#2b0754); }
+    .content-card:nth-child(3) .content-art { background: linear-gradient(145deg,#eee7f8,#c6a9e9); color: #1F003D; }
+    .content-card:nth-child(3) .content-art svg path { stroke: #4B0091; }
+    .content-card-body { padding: 20px 12px 12px; }
     .content-card:hover { transform: translateY(-5px); background: var(--white); }
     .content-card-top { display: flex; justify-content: space-between; align-items: center; }
     .content-symbol { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 17px; color: var(--white); background: var(--ink); font: 700 20px var(--font-en); }
@@ -308,9 +319,9 @@
           <p class="section-intro">من الحكاية إلى الفكرة، ومن التجربة إلى المعرفة؛ نعمل على تقديم محتوى يستحق وقتك ويحفّز أسئلتك.</p>
         </div>
         <div class="content-grid">
-          <article class="content-card reveal"><div class="content-card-top"><span class="content-symbol">◉</span><span class="content-type">PODCAST</span></div><h3>حوارات موجة</h3><p>مساحة للقاءات العميقة ومشاركة الخبرات والأفكار التي تستحق أن تصل.</p></article>
-          <article class="content-card reveal"><div class="content-card-top"><span class="content-symbol">↗</span><span class="content-type">VIDEO STORIES</span></div><h3>ما وراء الفكرة</h3><p>محتوى مرئي يقترب من القضايا اليومية ويطرحها من زوايا جديدة.</p></article>
-          <article class="content-card reveal"><div class="content-card-top"><span class="content-symbol">✳</span><span class="content-type">PEOPLE & IDEAS</span></div><h3>مسارات</h3><p>تجارب إنسانية وقصص ملهمة عن الخيارات والتحديات وصناعة المسار.</p></article>
+          <article class="content-card reveal"><div class="content-art"><svg viewBox="0 0 400 220" aria-hidden="true"><path d="M-20 145 C65 25 110 25 190 145 S315 265 420 110"/><path d="M-20 115 C65 -5 110 -5 190 115 S315 235 420 80"/><path d="M-20 175 C65 55 110 55 190 175 S315 295 420 140"/></svg><strong>MAWJA / TALK</strong></div><div class="content-card-body"><div class="content-card-top"><span class="content-type">PODCAST & CONVERSATIONS</span></div><h3>حوارات موجة</h3><p>مساحة للقاءات العميقة ومشاركة الخبرات والأفكار التي تستحق أن تصل.</p></div></article>
+          <article class="content-card reveal"><div class="content-art"><svg viewBox="0 0 400 220" aria-hidden="true"><path d="M20 200 Q100 10 200 110 T390 20"/><path d="M20 220 Q100 30 200 130 T390 40"/><path d="M20 180 Q100 -10 200 90 T390 0"/></svg><strong>BEYOND</strong></div><div class="content-card-body"><div class="content-card-top"><span class="content-type">VIDEO STORIES</span></div><h3>ما وراء الفكرة</h3><p>محتوى مرئي يقترب من القضايا اليومية ويطرحها من زوايا جديدة.</p></div></article>
+          <article class="content-card reveal"><div class="content-art"><svg viewBox="0 0 400 220" aria-hidden="true"><path d="M35 180 C95 180 105 35 170 35 S245 180 305 180 S360 95 390 95"/><path d="M35 200 C95 200 105 55 170 55 S245 200 305 200 S360 115 390 115"/></svg><strong>PATHS</strong></div><div class="content-card-body"><div class="content-card-top"><span class="content-type">PEOPLE & IDEAS</span></div><h3>مسارات</h3><p>تجارب إنسانية وقصص ملهمة عن الخيارات والتحديات وصناعة المسار.</p></div></article>
         </div>
       </div>
     </section>
@@ -351,7 +362,7 @@
           <a href="#about">عن موجة</a><a href="#programs">برامجنا</a><a href="#content">المحتوى</a><a href="#events">الفعاليات</a><a href="#contact">التواصل والشراكات</a><a href="https://www.instagram.com/mawja.platform/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1TAo2uRzF5/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.tiktok.com/@mawja.platform" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://youtube.com/@mawjaplatform" target="_blank" rel="noopener noreferrer">YouTube</a>
         </nav>
       </div>
-      <div class="footer-bottom"><span>© <span id="year"></span> MAWJA. ALL RIGHTS RESERVED.</span><span>MEDIA FOR CHANGE.</span></div>
+      <div class="footer-bottom"><span>© <span id="year"></span> MAWJA. ALL RIGHTS RESERVED.</span><span>WAVES OF INNOVATION.</span></div>
     </div>
   </footer>
 
