@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ee">
+  <meta name="theme-color" content="#1F003D">
   <meta name="description" content="موجة MAWJA — منصة إعلامية شبابية للحوار والمعرفة والتنمية وصناعة التأثير.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="موجة | MAWJA — مساحة للأفكار التي تحرّك التغيير">
@@ -14,14 +14,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #f4f3ee;
-      --paper-2: #ebeae3;
-      --ink: #17242d;
-      --muted: #647078;
-      --line: rgba(23,36,45,.14);
-      --blue: #244bd7;
-      --blue-dark: #1736a8;
-      --lime: #d8f36a;
+      --paper: #fbf9ff;
+      --paper-2: #f0eafa;
+      --ink: #1F003D;
+      --muted: #71677d;
+      --line: rgba(31,0,61,.15);
+      --blue: #4B0091;
+      --blue-dark: #1F003D;
+      --lime: #d9c5f1;
       --white: #fff;
       --radius: 24px;
       --font-ar: "IBM Plex Sans Arabic", sans-serif;
@@ -39,15 +39,16 @@
     .skip-link { position: fixed; top: 10px; right: 10px; z-index: 2000; padding: 12px 18px; background: var(--lime); color: var(--ink); transform: translateY(-160%); border-radius: 10px; }
     .skip-link:focus { transform: translateY(0); }
     .en { font-family: var(--font-en); letter-spacing: .08em; }
-    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(244,243,238,.9); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(251,249,255,.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
     .nav-wrap { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
     .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; color: var(--paper); background: var(--blue); border-radius: 14px 14px 14px 4px; font: 800 22px var(--font-en); transform: rotate(-5deg); }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; background: transparent; border-radius: 12px; overflow: hidden; flex-shrink: 0; }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
     .brand-copy { display: grid; gap: 1px; }
     .brand-copy strong { font-size: 20px; line-height: 1.1; font-weight: 700; }
     .brand-copy small { color: var(--muted); font: 700 9px var(--font-en); letter-spacing: .2em; }
     .nav-links { display: flex; align-items: center; gap: clamp(16px,2.4vw,32px); }
-    .nav-links a { color: #46535b; font-size: 13px; font-weight: 500; transition: color .2s ease; }
+    .nav-links a { color: #554967; font-size: 13px; font-weight: 500; transition: color .2s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
     .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 999px; font-size: 13px; font-weight: 700; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
     .nav-cta { padding: 12px 19px; background: var(--ink); color: var(--white); }
@@ -56,21 +57,21 @@
     .hero { position: relative; overflow: hidden; padding: clamp(78px,10vw,142px) 0 100px; }
     .hero::before { content: ""; position: absolute; width: 560px; height: 560px; border-radius: 50%; background: var(--lime); opacity: .25; filter: blur(2px); top: -330px; left: -190px; pointer-events: none; }
     .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: clamp(40px,7vw,100px); }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; color: #4d5a61; font-size: 11px; font-weight: 600; }
-    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(36,75,215,.12); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; color: #554967; font-size: 11px; font-weight: 600; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 4px rgba(75,0,145,.14); }
     h1 { margin: 25px 0 14px; font-size: clamp(68px,10vw,132px); line-height: 1.12; letter-spacing: -.065em; font-weight: 700; }
     h1 span { color: var(--blue); }
     .hero-kicker { margin: 0 0 20px; color: var(--blue); font: 700 clamp(12px,1.5vw,16px) var(--font-en); letter-spacing: .2em; direction: ltr; text-align: right; }
-    .hero-copy { max-width: 570px; color: #56636b; font-size: clamp(15px,1.5vw,18px); line-height: 2.15; }
+    .hero-copy { max-width: 570px; color: #71677d; font-size: clamp(15px,1.5vw,18px); line-height: 2.15; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
     .button { min-height: 52px; padding: 0 24px; }
-    .button-primary { color: var(--white); background: var(--blue); box-shadow: 0 12px 28px rgba(36,75,215,.18); }
-    .button-primary:hover { background: var(--blue-dark); box-shadow: 0 16px 32px rgba(36,75,215,.24); }
+    .button-primary { color: var(--white); background: var(--blue); box-shadow: 0 12px 28px rgba(75,0,145,.22); }
+    .button-primary:hover { background: var(--blue-dark); box-shadow: 0 16px 32px rgba(75,0,145,.28); }
     .button-quiet { border: 1px solid var(--line); color: var(--ink); background: transparent; }
     .button-quiet:hover { background: var(--white); }
     .arrow { font-family: var(--font-en); font-size: 17px; direction: ltr; }
     .hero-art { position: relative; min-height: 470px; display: grid; place-items: center; }
-    .art-card { position: relative; width: min(100%,470px); aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: 46% 46% 32px 32px; background: var(--blue); box-shadow: 0 28px 70px rgba(23,36,45,.16); }
+    .art-card { position: relative; width: min(100%,470px); aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: 46% 46% 32px 32px; background: linear-gradient(145deg,#4B0091 0%,#6e35b5 58%,#1F003D 100%); box-shadow: 0 28px 70px rgba(31,0,61,.20); }
     .art-card::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; }
     .art-card::after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; top: 14%; left: 15%; border: 1px dashed rgba(255,255,255,.4); border-radius: 50%; animation: orbit 42s linear infinite; }
     .wave { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -92,7 +93,7 @@
     .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(35px,7vw,95px); align-items: start; }
     .about-aside { padding: 30px; background: var(--paper-2); border-radius: var(--radius); }
     .about-aside .big-mark { color: var(--blue); font: 800 clamp(58px,8vw,100px) var(--font-en); letter-spacing: -.1em; line-height: 1; }
-    .about-aside p { margin: 22px 0 0; color: #58646b; font-size: 14px; line-height: 2.1; }
+    .about-aside p { margin: 22px 0 0; color: #71677d; font-size: 14px; line-height: 2.1; }
     .about-copy h3 { margin: 0 0 18px; font-size: clamp(25px,3vw,36px); line-height: 1.6; }
     .about-copy p { margin: 0; color: var(--muted); font-size: 15px; line-height: 2.25; }
     .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 58px; }
@@ -103,12 +104,12 @@
     .principle p { margin: 0; color: var(--muted); font-size: 12px; line-height: 2; }
     .programs-section { background: var(--paper-2); }
     .program-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
-    .program { display: flex; gap: 22px; padding: 27px; background: rgba(255,255,255,.64); border: 1px solid rgba(23,36,45,.07); border-radius: 20px; transition: transform .25s ease, box-shadow .25s ease; }
+    .program { display: flex; gap: 22px; padding: 27px; background: rgba(255,255,255,.64); border: 1px solid rgba(31,0,61,.08); border-radius: 20px; transition: transform .25s ease, box-shadow .25s ease; }
     .program:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(23,36,45,.07); }
     .program-icon { flex: 0 0 52px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 16px; background: var(--lime); color: var(--ink); font: 700 20px var(--font-en); }
     .program h3 { margin: 1px 0 7px; font-size: 17px; }
     .program p { margin: 0; color: var(--muted); font-size: 12px; line-height: 2; }
-    .manifesto { position: relative; overflow: hidden; padding: clamp(78px,10vw,135px) 0; background: var(--blue); color: var(--white); }
+    .manifesto { position: relative; overflow: hidden; padding: clamp(78px,10vw,135px) 0; background: linear-gradient(135deg,#4B0091,#1F003D); color: var(--white); }
     .manifesto::after { content: "MAWJA"; position: absolute; left: -30px; bottom: -105px; color: rgba(255,255,255,.055); font: 800 clamp(130px,26vw,330px) var(--font-en); letter-spacing: -.1em; pointer-events: none; }
     .manifesto-inner { position: relative; z-index: 1; max-width: 900px; }
     .manifesto .section-label { color: var(--lime); }
@@ -133,7 +134,7 @@
     .events-panel .button { margin-top: 25px; color: var(--ink); background: var(--lime); }
     .contact-section { padding: 90px 0; }
     .contact-box { position: relative; overflow: hidden; padding: clamp(36px,7vw,78px); border-radius: 30px; background: var(--lime); }
-    .contact-box::after { content: "↗"; position: absolute; left: 5%; top: -35px; color: rgba(23,36,45,.09); font: 800 240px var(--font-en); line-height: 1; }
+    .contact-box::after { content: "↗"; position: absolute; left: 5%; top: -35px; color: rgba(31,0,61,.10); font: 800 240px var(--font-en); line-height: 1; }
     .contact-box .section-label { color: #46531c; }
     .contact-box h2 { position: relative; z-index: 1; max-width: 700px; margin: 0; font-size: clamp(36px,6vw,68px); line-height: 1.45; }
     .contact-box p { position: relative; z-index: 1; max-width: 600px; color: #46513a; font-size: 14px; line-height: 2.1; }
@@ -196,8 +197,8 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="موجة - الصفحة الرئيسية">
-        <span class="brand-mark">M</span>
-        <span class="brand-copy"><strong>موجة</strong><small>MAWJA · MEDIA FOR CHANGE</small></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 464 649"><defs><linearGradient id="brandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A55D1"/><stop offset=".55" stop-color="#4B0091"/><stop offset="1" stop-color="#1F003D"/></linearGradient></defs><path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#brandGradient)"/><path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="#fff" opacity=".94"/></svg></span>
+        <span class="brand-copy"><strong>موجة</strong><small>MAWJA · WAVES OF INNOVATION</small></span>
       </a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="navigation">☰</button>
       <nav class="nav-links" id="navigation" aria-label="القائمة الرئيسية">
@@ -217,8 +218,8 @@
         <div class="hero-copy-wrap">
           <span class="eyebrow">منصة إعلامية شبابية · مساحة للحوار</span>
           <h1>موجة<span>.</span></h1>
-          <p class="hero-kicker en">IDEAS MOVE THE WORLD</p>
-          <p class="hero-copy">نفتح مساحة للأفكار الجديدة، ونمنح الأصوات المتنوعة فرصة للحوار، ونحوّل المعرفة إلى أثر. موجة منصة تجمع الإعلام والثقافة والشباب لصناعة محتوى يحرّك التفكير ويدفع نحو التغيير الإيجابي.</p>
+          <p class="hero-kicker en">WAVES OF INNOVATION</p>
+          <p class="hero-copy">Waves of Innovation — نفتح مساحة للأفكار الجديدة، ونمنح الأصوات المتنوعة فرصة للحوار، ونحوّل المعرفة إلى أثر. موجة منصة تجمع الإعلام والثقافة والشباب لصناعة محتوى يحرّك التفكير ويدفع نحو التغيير الإيجابي.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#about">اكتشف موجة <span class="arrow">↗</span></a>
             <a class="button button-quiet" href="#programs">تعرّف على برامجنا</a>
@@ -333,7 +334,7 @@
           <span class="section-label">05 / START A CONVERSATION</span>
           <h2>كل موجة تبدأ<br>بفكرة. ما فكرتك؟</h2>
           <p>لديك فكرة لمحتوى، أو ترغب بالتعاون، أو ترى فرصة لشراكة؟ يسعدنا أن نسمع منك ونفتح باباً لحوار جديد.</p>
-          <a class="button" href="mailto:hello@mawja.media">تواصل مع فريق موجة <span class="arrow">↗</span></a>
+          <a class="button" href="https://www.instagram.com/mawja.platform/" target="_blank" rel="noopener noreferrer">تواصل مع فريق موجة <span class="arrow">↗</span></a>
         </div>
       </div>
     </section>
@@ -347,7 +348,7 @@
           <p>منصة إعلامية شبابية للحوار والمعرفة والتنمية وصناعة التأثير الإيجابي.</p>
         </div>
         <nav class="footer-links" aria-label="روابط التذييل">
-          <a href="#about">عن موجة</a><a href="#programs">برامجنا</a><a href="#content">المحتوى</a><a href="#events">الفعاليات</a><a href="#contact">التواصل والشراكات</a><a href="mailto:hello@mawja.media">البريد الإلكتروني</a>
+          <a href="#about">عن موجة</a><a href="#programs">برامجنا</a><a href="#content">المحتوى</a><a href="#events">الفعاليات</a><a href="#contact">التواصل والشراكات</a><a href="https://www.instagram.com/mawja.platform/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1TAo2uRzF5/" target="_blank" rel="noopener noreferrer">Facebook</a><a href="https://www.tiktok.com/@mawja.platform" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://youtube.com/@mawjaplatform" target="_blank" rel="noopener noreferrer">YouTube</a>
         </nav>
       </div>
       <div class="footer-bottom"><span>© <span id="year"></span> MAWJA. ALL RIGHTS RESERVED.</span><span>MEDIA FOR CHANGE.</span></div>
