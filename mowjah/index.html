@@ -173,6 +173,21 @@
     .training-themes { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
     @media(max-width:700px) { .training-feature { grid-template-columns:1fr; } .training-photo,.training-photo img { min-height:300px; max-height:420px; } }
 
+
+    .latest-training-section { padding: clamp(68px,8vw,105px) 0; background:var(--paper-2); }
+    .latest-training-card { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(24px,5vw,58px); align-items:center; padding:clamp(18px,3vw,34px); border:1px solid var(--line); border-radius:28px; background:var(--white); box-shadow:0 18px 45px rgba(31,0,61,.07); }
+    .latest-training-cover { position:relative; min-height:360px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:28px; border-radius:21px; color:#fff; background:radial-gradient(circle at 75% 22%,rgba(255,255,255,.18),transparent 28%),linear-gradient(145deg,#6f35b4,#1F003D); }
+    .latest-training-cover::before,.latest-training-cover::after { content:""; position:absolute; width:75%; aspect-ratio:1; border:1px solid rgba(255,255,255,.24); border-radius:50%; left:-15%; bottom:-35%; }
+    .latest-training-cover::after { width:56%; left:-5%; bottom:-25%; border-style:dashed; }
+    .latest-training-cover small,.latest-training-cover strong,.latest-training-cover span { position:relative; z-index:1; }
+    .latest-training-cover small { font:700 10px var(--font-en); letter-spacing:.2em; }
+    .latest-training-cover strong { max-width:430px; font-size:clamp(35px,5vw,58px); line-height:1.45; }
+    .latest-training-cover span { font-size:12px; color:rgba(255,255,255,.75); }
+    .latest-training-copy h3 { margin:0 0 14px; font-size:clamp(27px,4vw,42px); }
+    .latest-training-copy p { margin:0 0 13px; color:var(--muted); font-size:14px; line-height:2.15; }
+    .latest-training-copy .button { margin-top:14px; }
+    @media(max-width:700px) { .latest-training-card { grid-template-columns:1fr; } .latest-training-cover { min-height:280px; } }
+
     .contact-section { padding: 90px 0; }
     .contact-box { position: relative; overflow: hidden; padding: clamp(36px,7vw,78px); border-radius: 30px; background: var(--lime); }
     .contact-box::after { content: "↗"; position: absolute; left: 5%; top: -35px; color: rgba(31,0,61,.10); font: 800 240px var(--font-en); line-height: 1; }
@@ -391,6 +406,31 @@
       </div>
     </section>
 
+
+
+    <section class="latest-training-section" id="latest-training">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><span class="section-label">LATEST / MAWJA TEAM</span><h2 class="section-title">نتعلّم معاً،<br><span>ونصنع أثراً يتواصل.</span></h2></div>
+          <p class="section-intro">من كل تجربة نتعلّم شيئاً جديداً؛ وهذه محطة أخرى في رحلة فريق موجة نحو مشاركة شبابية أوسع وتفاعل رقمي إيجابي.</p>
+        </div>
+        <article class="latest-training-card reveal">
+          <div class="latest-training-cover" role="img" aria-label="غلاف الجلسة التدريبية الثانية والأخيرة لفريق منصة موجة">
+            <small>MAWJA / TEAM LEARNING</small>
+            <strong>خطوة جديدة<br>في رحلة موجة</strong>
+            <span>الجلسة التدريبية الثانية والأخيرة لفريق المنصة</span>
+          </div>
+          <div class="latest-training-copy">
+            <div class="training-meta"><span>تدريب فريق موجة</span><span>الجلسة الثانية والأخيرة</span></div>
+            <h3>نتعلّم، نتطوّر، ونمضي معاً</h3>
+            <p>شكّلت الجلسة التدريبية الثانية والأخيرة لفريق منصة موجة محطة مهمة لتعزيز فهم الفريق ومهاراته العملية، وتقييم التقدّم في استخدام المنصة بما يدعم مشاركة الشباب والتفاعل الرقمي الإيجابي.</p>
+            <p>كانت مساحة للتعلّم والتعاون ومراجعة ما تحقق، وتجديد الالتزام برؤية موجة ورسالتها. وشهدت الجلسة حضور ممثلين عن <strong>People in Need</strong>، كما جرى توزيع شهادات المشاركة على أعضاء الفريق.</p>
+            <p>موجة إحدى مخرجات مشروع <strong>Pathways to Peace</strong> الذي تنفّذه <strong>People in Need</strong>.</p>
+            <a class="button button-primary" href="training-team-session.html">استكشف التدريب <span class="arrow">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section class="section training-section" id="training">
       <div class="container">
