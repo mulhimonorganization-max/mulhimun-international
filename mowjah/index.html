@@ -71,6 +71,22 @@
     .button-quiet:hover { background: var(--white); }
     .arrow { font-family: var(--font-en); font-size: 17px; direction: ltr; }
     .hero-art { position: relative; min-height: 470px; display: grid; place-items: center; }
+    .brand-motion { position: relative; width: min(100%,470px); aspect-ratio: 1 / 1; display: grid; place-items: center; isolation: isolate; }
+    .brand-motion::before { content:""; position:absolute; inset:12%; border-radius:50%; background:radial-gradient(circle,rgba(123,70,193,.22),rgba(123,70,193,0) 68%); filter:blur(12px); z-index:-2; }
+    .hero-brand-symbol { position:relative; z-index:2; width:54%; height:72%; overflow:visible; transform-origin:50% 55%; animation:mawjaFloat 6s ease-in-out infinite; }
+    .symbol-shine { stroke-dasharray:560; stroke-dashoffset:560; animation:mawjaShine 5.5s ease-in-out infinite; }
+    .motion-halo { position:absolute; border:1px solid rgba(75,0,145,.18); border-radius:50%; pointer-events:none; }
+    .motion-halo-one { width:82%; aspect-ratio:1; animation:haloPulse 5s ease-in-out infinite; }
+    .motion-halo-two { width:66%; aspect-ratio:1; border-style:dashed; animation:orbit 32s linear infinite; }
+    .motion-orbit { position:absolute; width:92%; height:24%; bottom:9%; border:2px solid rgba(123,70,193,.24); border-radius:50%; transform:perspective(260px) rotateX(62deg); box-shadow:0 0 32px rgba(75,0,145,.14),inset 0 0 24px rgba(75,0,145,.08); }
+    .motion-orbit::after { content:""; position:absolute; inset:15% 20%; border:1px solid rgba(75,0,145,.25); border-radius:50%; }
+    .motion-caption { position:absolute; bottom:1%; color:var(--blue); font-size:10px; font-weight:700; letter-spacing:.19em; direction:ltr; }
+    .motion-tag { position:absolute; top:12%; right:0; padding:10px 15px; border:1px solid var(--line); border-radius:99px; background:rgba(255,255,255,.75); color:var(--ink); font-size:11px; font-weight:600; }
+    .site-footer .brand-mark svg { filter:brightness(1.8); }
+    @keyframes mawjaFloat { 0%,100% { transform:translateY(0) rotate(-2deg) scale(1); } 50% { transform:translateY(-13px) rotate(2deg) scale(1.025); } }
+    @keyframes mawjaShine { 0%,12% { stroke-dashoffset:560; opacity:0; } 42%,72% { stroke-dashoffset:0; opacity:.65; } 100% { stroke-dashoffset:-560; opacity:0; } }
+    @keyframes haloPulse { 0%,100% { transform:scale(.96); opacity:.55; } 50% { transform:scale(1.04); opacity:1; } }
+
     .art-card { position: relative; width: min(100%,470px); aspect-ratio: 1 / 1.02; overflow: hidden; border-radius: 46% 46% 32px 32px; background: linear-gradient(145deg,#4B0091 0%,#6e35b5 58%,#1F003D 100%); box-shadow: 0 28px 70px rgba(31,0,61,.20); }
     .art-card::before { content: ""; position: absolute; inset: 8%; border: 1px solid rgba(255,255,255,.32); border-radius: 50%; }
     .art-card::after { content: ""; position: absolute; width: 70%; aspect-ratio: 1; top: 14%; left: 15%; border: 1px dashed rgba(255,255,255,.4); border-radius: 50%; animation: orbit 42s linear infinite; }
@@ -181,7 +197,7 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       h1 { margin-top: 20px; font-size: clamp(76px,19vw,112px); }
       .hero-copy { font-size: 14px; }
-      .hero-art { min-height: auto; width: 82%; max-width: 390px; margin: 5px auto 0; }
+      .hero-art { min-height: auto; width: 82%; max-width: 390px; margin: 5px auto 0; }\n      .motion-tag { right:-5%; top:8%; }\n      .motion-caption { font-size:8px; }
       .art-note { width: 94px; height: 94px; font-size: 10px; left: -8%; }
       .hero-index { bottom: -28px; }
       .principles { grid-template-columns: 1fr; margin-top: 32px; }
@@ -236,21 +252,40 @@
             <a class="button button-quiet" href="#programs">تعرّف على برامجنا</a>
           </div>
         </div>
-        <div class="hero-art" aria-label="هوية موجة البصرية">
-          <div class="art-card">
-            <div class="wave">
-              <svg viewBox="0 0 500 500" role="img" aria-label="خطوط متدفقة ترمز إلى الموجة">
-                <path d="M35 250 C105 75 165 75 235 250 S365 425 465 250"/>
-                <path d="M35 220 C105 45 165 45 235 220 S365 395 465 220"/>
-                <path d="M35 280 C105 105 165 105 235 280 S365 455 465 280"/>
-                <path d="M35 190 C105 15 165 15 235 190 S365 365 465 190"/>
-                <path d="M35 310 C105 135 165 135 235 310 S365 485 465 310"/>
-              </svg>
-            </div>
-            <span class="art-word">MAWJA</span>
+        <div class="hero-art" aria-label="شعار موجة الأصلي بحركة بصرية">
+          <div class="brand-motion">
+            <div class="motion-halo motion-halo-one"></div>
+            <div class="motion-halo motion-halo-two"></div>
+            <div class="motion-orbit"></div>
+            <svg class="hero-brand-symbol" viewBox="0 0 464 649" role="img" aria-label="رمز موجة البنفسجي">
+              <defs>
+                <linearGradient id="mawjaPurple" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#9b70e0"/>
+                  <stop offset=".42" stop-color="#5c19b5"/>
+                  <stop offset=".78" stop-color="#4B0091"/>
+                  <stop offset="1" stop-color="#1F003D"/>
+                </linearGradient>
+                <linearGradient id="mawjaLight" x1="0" y1="0" x2=".85" y2="1">
+                  <stop offset="0" stop-color="#fff"/>
+                  <stop offset=".72" stop-color="#f0eafa"/>
+                  <stop offset="1" stop-color="#d8c4f1"/>
+                </linearGradient>
+                <filter id="mawjaShadow" x="-35%" y="-25%" width="170%" height="170%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="12"/>
+                  <feOffset dy="15"/>
+                  <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+                  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <g filter="url(#mawjaShadow)">
+                <path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#mawjaPurple)"/>
+                <path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="url(#mawjaLight)"/>
+              </g>
+              <path class="symbol-shine" d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+            </svg>
+            <span class="motion-caption en">MAWJA · WAVES OF INNOVATION</span>
+            <span class="motion-tag">هوية تنبض بالأفكار</span>
           </div>
-          <div class="art-note">صوتٌ للحوار<br>وأفقٌ للتغيير</div>
-          <span class="hero-index">01 — A NEW WAVE OF IDEAS</span>
         </div>
       </div>
     </section>
@@ -355,7 +390,7 @@
     <div class="container">
       <div class="footer-main">
         <div class="footer-brand">
-          <a class="brand" href="#home"><span class="brand-mark">M</span><span class="brand-copy"><strong>موجة</strong><small>MAWJA · MEDIA FOR CHANGE</small></span></a>
+          <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 464 649"><defs><linearGradient id="footerBrandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b70e0"/><stop offset=".55" stop-color="#4B0091"/><stop offset="1" stop-color="#1F003D"/></linearGradient></defs><path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#footerBrandGradient)"/><path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="#fff"/></svg></span><span class="brand-copy"><strong>موجة</strong><small>MAWJA · MEDIA FOR CHANGE</small></span></a>
           <p>منصة إعلامية شبابية للحوار والمعرفة والتنمية وصناعة التأثير الإيجابي.</p>
         </div>
         <nav class="footer-links" aria-label="روابط التذييل">
