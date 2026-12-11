@@ -159,6 +159,20 @@
     .events-panel h3 { margin: 0 0 13px; font-size: clamp(25px,3vw,38px); }
     .events-panel p { margin: 0; color: #c1c9cc; font-size: 13px; line-height: 2.2; }
     .events-panel .button { margin-top: 25px; color: var(--ink); background: var(--lime); }
+
+    .training-section { background:var(--paper-2); }
+    .training-feature { display:grid; grid-template-columns:.78fr 1.22fr; gap:clamp(24px,5vw,54px); align-items:center; padding:clamp(18px,3vw,34px); border:1px solid var(--line); border-radius:28px; background:var(--white); box-shadow:0 18px 45px rgba(31,0,61,.07); }
+    .training-photo { min-height:390px; overflow:hidden; border-radius:20px; background:linear-gradient(145deg,#4B0091,#1F003D); }
+    .training-photo img { display:block; width:100%; height:100%; min-height:390px; object-fit:cover; }
+    .training-meta { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .training-meta span,.training-themes span { padding:7px 11px; border:1px solid var(--line); border-radius:99px; color:var(--blue); font-size:11px; font-weight:600; }
+    .training-copy h3 { margin:0 0 14px; font-size:clamp(27px,4vw,42px); }
+    .training-copy p { margin:0 0 12px; color:var(--muted); font-size:13px; line-height:2.15; }
+    .training-copy .training-partners { padding-top:12px; border-top:1px solid var(--line); }
+    .training-copy strong { color:var(--ink); }
+    .training-themes { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+    @media(max-width:700px) { .training-feature { grid-template-columns:1fr; } .training-photo,.training-photo img { min-height:300px; max-height:420px; } }
+
     .contact-section { padding: 90px 0; }
     .contact-box { position: relative; overflow: hidden; padding: clamp(36px,7vw,78px); border-radius: 30px; background: var(--lime); }
     .contact-box::after { content: "↗"; position: absolute; left: 5%; top: -35px; color: rgba(31,0,61,.10); font: 800 240px var(--font-en); line-height: 1; }
@@ -197,7 +211,9 @@
       .hero-grid { grid-template-columns: 1fr; gap: 28px; }
       h1 { margin-top: 20px; font-size: clamp(76px,19vw,112px); }
       .hero-copy { font-size: 14px; }
-      .hero-art { min-height: auto; width: 82%; max-width: 390px; margin: 5px auto 0; }\n      .motion-tag { right:-5%; top:8%; }\n      .motion-caption { font-size:8px; }
+      .hero-art { min-height: auto; width: 82%; max-width: 390px; margin: 5px auto 0; }
+      .motion-tag { right:-5%; top:8%; }
+      .motion-caption { font-size:8px; }
       .art-note { width: 94px; height: 94px; font-size: 10px; left: -8%; }
       .hero-index { bottom: -28px; }
       .principles { grid-template-columns: 1fr; margin-top: 32px; }
@@ -232,7 +248,8 @@
         <a href="#about">عن موجة</a>
         <a href="#programs">برامجنا</a>
         <a href="#content">المحتوى</a>
-        <a href="#events">الفعاليات</a>
+        <a href="#events">الفعاليات</a><a href="#training">التدريبات</a>
+        <a href="#training">التدريبات</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
       <a class="nav-cta" href="#contact">كن جزءاً من الموجة <span class="arrow">↗</span></a>
@@ -371,6 +388,28 @@
           <div class="event-graphic"><span>LET'S<br>MEET.</span></div>
           <div><span class="section-label">DIALOGUE · LEARNING · CONNECTION</span><h3>مساحات تجمع الناس والأفكار</h3><p>منتديات شبابية، جلسات حوارية، ورش عمل وفعاليات تفاعلية تتيح للمشاركين تبادل المعرفة ومناقشة القضايا وبناء فرص للتعاون.</p><a class="button" href="#contact">تعاون معنا <span class="arrow">↗</span></a></div>
         </div>
+      </div>
+    </section>
+
+
+    <section class="section training-section" id="training">
+      <div class="container">
+        <div class="section-top reveal">
+          <div><span class="section-label">05 / TRAINING & COMMUNITY</span><h2 class="section-title">صُنّاع السلام <span>الرقمي.</span></h2></div>
+          <p class="section-intro">من مساحة الحوار إلى الفضاء الرقمي؛ تدريب شبابي يطوّر مهارات بناء السلام والتواصل المسؤول.</p>
+        </div>
+        <article class="training-feature reveal">
+          <div class="training-photo"><img src="../assets/digital-peacemakers.jpg" alt="مشاركة في تدريب صُنّاع السلام الرقمي على منصة موجة" loading="lazy"></div>
+          <div class="training-copy">
+            <div class="training-meta"><span>تدريب شبابي</span><span>23 أكتوبر 2026</span><span>Youth Hub</span></div>
+            <h3>صُنّاع السلام الرقمي</h3>
+            <p>نظّمت منصة موجة، إحدى مخرجات برنامج Pathways to Peace، تدريباً بعنوان «صُنّاع السلام الرقمي» بمشاركة مجموعة من الشباب المهتمين.</p>
+            <p>تناول التدريب خمسة محاور أساسية: بناء السلام، والسلامة الرقمية، وإدارة المنصات، وتيسير الحوار، والحساسية تجاه النزاعات.</p>
+            <p>وأُطلق التدريب بالتعاون مع <strong>Youth Hub</strong> الذي وفّر المساحة المناسبة لتنفيذه.</p>
+            <p class="training-partners">نُفّذ هذا النشاط من قبل <strong>منظمة ملهمون</strong> ضمن برنامج Pathways to Peace، بقيادة <strong>People in Need (PIN)</strong> وبالشراكة مع <strong>منظمة تمكين المرأة (WEO)</strong>، وبتمويل من <strong>الاتحاد الأوروبي</strong>.</p>
+            <div class="training-themes"><span>بناء السلام</span><span>السلامة الرقمية</span><span>إدارة المنصات</span><span>تيسير الحوار</span><span>الحساسية تجاه النزاعات</span></div>
+          </div>
+        </article>
       </div>
     </section>
 
