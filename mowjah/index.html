@@ -177,7 +177,7 @@
     .latest-training-section { padding: clamp(68px,8vw,105px) 0; background:var(--paper-2); }
     .latest-training-card { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(24px,5vw,58px); align-items:center; padding:clamp(18px,3vw,34px); border:1px solid var(--line); border-radius:28px; background:var(--white); box-shadow:0 18px 45px rgba(31,0,61,.07); }
     .latest-training-cover { position:relative; min-height:360px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:28px; border-radius:21px; color:#fff; background:radial-gradient(circle at 75% 22%,rgba(255,255,255,.18),transparent 28%),linear-gradient(145deg,#6f35b4,#1F003D); }
-    .latest-training-photo{display:block;padding:0;background:none;min-height:360px}.latest-training-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;border-radius:21px}.latest-training-photo::before,.latest-training-photo::after{display:none}
+    .latest-training-photo{display:block;position:relative;padding:0!important;background:none!important;min-height:0!important;aspect-ratio:4/3;overflow:hidden;border-radius:21px;color:transparent;font-size:0}.latest-training-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;border-radius:21px}.latest-training-photo::before,.latest-training-photo::after{content:none!important;display:none!important}.latest-training-photo small,.latest-training-photo strong,.latest-training-photo span{display:none!important}
     .latest-training-cover::before,.latest-training-cover::after { content:""; position:absolute; width:75%; aspect-ratio:1; border:1px solid rgba(255,255,255,.24); border-radius:50%; left:-15%; bottom:-35%; }
     .latest-training-cover::after { width:56%; left:-5%; bottom:-25%; border-style:dashed; }
     .latest-training-cover small,.latest-training-cover strong,.latest-training-cover span { position:relative; z-index:1; }
@@ -187,7 +187,7 @@
     .latest-training-copy h3 { margin:0 0 14px; font-size:clamp(27px,4vw,42px); }
     .latest-training-copy p { margin:0 0 13px; color:var(--muted); font-size:14px; line-height:2.15; }
     .latest-training-copy .button { margin-top:14px; }
-    @media(max-width:700px) { .latest-training-card { grid-template-columns:1fr; } .latest-training-cover { min-height:280px; } }
+    @media(max-width:700px) { .latest-training-card { grid-template-columns:1fr; } .latest-training-photo{aspect-ratio:4/3;min-height:0!important} .latest-training-cover { min-height:280px; } }
 
     .contact-section { padding: 90px 0; }
     .contact-box { position: relative; overflow: hidden; padding: clamp(36px,7vw,78px); border-radius: 30px; background: var(--lime); }
@@ -416,7 +416,7 @@
           <p class="section-intro">من كل تجربة نتعلّم شيئاً جديداً؛ وهذه محطة أخرى في رحلة فريق موجة نحو مشاركة شبابية أوسع وتفاعل رقمي إيجابي.</p>
         </div>
         <article class="latest-training-card reveal">
-          <a class="latest-training-cover latest-training-photo" href="training-team-session.html" aria-label="افتح صور وتفاصيل الجلسة التدريبية الثانية والأخيرة لفريق موجة"><img src="assets/team-session/IMG-20261211-WA0034.jpg?v=3" alt="الصورة الثالثة من الجلسة التدريبية الثانية والأخيرة لفريق موجة" loading="lazy"></a>
+          <a class="latest-training-cover latest-training-photo" href="training-team-session.html" aria-label="افتح صور وتفاصيل الجلسة التدريبية الثانية والأخيرة لفريق موجة"><img src="assets/team-session/IMG-20261211-WA0034.jpg?v=4" alt="الصورة الثالثة من الجلسة التدريبية الثانية والأخيرة لفريق موجة" loading="lazy"></a>
           <div class="latest-training-copy">
             <div class="training-meta"><span>تدريب فريق موجة</span><span>الجلسة الثانية والأخيرة</span></div>
             <h3>نتعلّم، نتطوّر، ونمضي معاً</h3>
