@@ -33,6 +33,121 @@ content:
         label: Featured
         type: boolean
 
+  - name: projects
+    label: Projects & Campaigns
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: slug
+        label: Project ID (English, no spaces)
+        type: string
+        required: true
+      - name: title
+        label: Project Name (Arabic)
+        type: string
+        required: true
+      - name: title_en
+        label: Project Name (English)
+        type: string
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Humanitarian Aid
+            - Child & Family Support
+            - Youth Empowerment
+            - Community Development
+            - Dialogue & Awareness
+            - Education & Capacity Building
+      - name: start_year
+        label: Start Year
+        type: number
+      - name: campaigns_count
+        label: Number of Campaigns
+        type: number
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - Ongoing
+            - Completed
+      - name: summary
+        label: Short Description (Arabic)
+        type: text
+      - name: summary_en
+        label: Short Description (English)
+        type: text
+      - name: description
+        label: Full Description (Arabic)
+        type: rich-text
+      - name: description_en
+        label: Full Description (English)
+        type: rich-text
+      - name: cover_image
+        label: Cover Image
+        type: image
+      - name: households
+        label: Total Families Supported
+        type: number
+      - name: beneficiaries
+        label: Total Beneficiaries
+        type: number
+      - name: volunteers
+        label: Total Volunteers
+        type: number
+      - name: participants
+        label: Total Participants
+        type: number
+      - name: video_url
+        label: Project Video URL
+        type: string
+      - name: campaign_url
+        label: External Campaign Link
+        type: string
+      - name: gallery
+        label: Photo Gallery
+        type: image
+        list: true
+      - name: campaigns
+        label: Annual Campaign Archive
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: Year
+            type: number
+          - name: title
+            label: Campaign Title
+            type: string
+          - name: summary
+            label: Campaign Description
+            type: text
+          - name: households
+            label: Families Supported
+            type: number
+          - name: beneficiaries
+            label: Beneficiaries
+            type: number
+          - name: volunteers
+            label: Volunteers
+            type: number
+          - name: participants
+            label: Participants
+            type: number
+          - name: images
+            label: Campaign Photos
+            type: image
+            list: true
+          - name: video_url
+            label: Campaign Video URL
+            type: string
+          - name: link
+            label: Campaign Link
+            type: string
+
 settings:
   content:
     merge: true
