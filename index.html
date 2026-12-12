@@ -485,7 +485,7 @@ document.getElementById('navLinks').classList.remove('open');
 });
 
 /* LANGUAGE */
-let currentLanguage=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar';
+let currentLanguage='ar';
 function toggleLanguage(){
 currentLanguage=currentLanguage==='ar'?'en':'ar';
 const isEnglish=currentLanguage==='en';
@@ -524,7 +524,7 @@ document.getElementById('aboutDesc').textContent=isEnglish
  document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
 }
 
-if(currentLanguage==='en') toggleLanguage();
+if(new URLSearchParams(location.search).get('lang')==='en') toggleLanguage();
 
 /* SCROLL REVEAL */
 const observer=new IntersectionObserver((entries)=>{
