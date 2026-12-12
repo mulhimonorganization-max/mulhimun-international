@@ -158,6 +158,43 @@ body.en .journey-dot{left:0}
 .project-content p{font-size:12px;color:var(--muted);line-height:2}
 .project-number{position:absolute;top:15px;right:15px;background:var(--gold);color:var(--dark);padding:7px 13px;font-size:11px;font-weight:900}
 
+/* PROJECT DIRECTORY & DETAIL */
+.project-card{cursor:pointer}
+.project-card .project-image{background:#e8e4dc}
+.project-open{display:inline-flex;margin-top:14px;color:#99753c;font-size:11px;font-weight:900;border-bottom:1px solid var(--gold);padding-bottom:6px}
+.projects-footnote{margin-top:28px;color:var(--muted);font-size:11px}
+.project-detail{display:none;position:fixed;inset:0;z-index:3000}
+.project-detail.open{display:block}
+.project-detail-backdrop{position:absolute;inset:0;background:#111d;backdrop-filter:blur(5px)}
+.project-detail-panel{position:absolute;top:4vh;bottom:4vh;left:50%;transform:translateX(-50%);width:min(900px,92vw);overflow:auto;background:var(--cream);color:var(--dark);padding:34px}
+.project-detail-close{position:sticky;top:0;float:left;z-index:3;border:0;background:var(--dark);color:white;width:40px;height:40px;font-size:26px}
+.project-detail-hero{height:320px;background:#dedbd3;margin-bottom:25px;overflow:hidden}
+.project-detail-hero img{height:100%}
+.project-detail-kicker{font-size:10px;letter-spacing:2px;color:#a47e3d;font-weight:900}
+.project-detail-title{font-size:clamp(28px,4vw,42px);font-weight:900;margin:8px 0 12px}
+.project-detail-copy{font-size:13px;color:var(--muted);line-height:2.2}
+.project-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}
+.project-stat{background:white;padding:18px 12px;text-align:center}
+.project-stat strong{display:block;font:900 27px Manrope;color:#a47e3d}
+.project-stat span{font-size:10px;color:var(--muted)}
+.project-detail-section{margin-top:30px}
+.project-detail-section h3{font-size:18px;margin-bottom:14px}
+.campaign-list{display:grid;gap:10px}
+.campaign-row{background:white;padding:15px;display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}
+.campaign-row strong{font:900 22px Manrope;color:#a47e3d}
+.campaign-row p{font-size:11px;color:var(--muted);line-height:1.8}
+.project-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.project-gallery img{height:145px}
+.project-detail-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.project-detail-links a{background:var(--dark);color:white;padding:12px 18px;font-size:11px}
+@media(max-width:700px){
+.project-detail-panel{top:0;bottom:0;width:100vw;padding:22px 18px}
+.project-detail-hero{height:220px}
+.project-stats{grid-template-columns:1fr 1fr}
+.project-gallery{grid-template-columns:1fr 1fr}
+.campaign-row{grid-template-columns:70px 1fr}
+}
+
 /* MOWJAH */
 .mowjah{padding:110px 0;background:#1e1234;color:white;overflow:hidden}
 .mowjah:before{content:"";position:absolute;width:650px;height:650px;border:1px solid #ffffff12;border-radius:50%;top:-320px;left:-150px;box-shadow:0 0 0 70px #ffffff05,0 0 0 140px #ffffff04}
@@ -440,7 +477,9 @@ body.en .image-caption{left:auto;right:-25px}
 <div><div class="tag">OUR INITIATIVES</div><h2 class="heading" data-ar="من الفكرة إلى <span>الأثر.</span>" data-en="From ideas to <span>impact.</span>">من الفكرة إلى <span>الأثر.</span></h2></div>
 <p class="description" data-ar="مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية." data-en="Initiatives and projects reflecting our commitment to humanitarian action and community development.">مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية.</p>
 </div>
-<div class="projects-grid" id="managedContent">
+<div class="projects-grid" id="managedContent"></div>
+<div class="project-detail" id="projectDetail" aria-hidden="true"><div class="project-detail-backdrop" data-close-project></div><div class="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle"><button class="project-detail-close" type="button" data-close-project aria-label="Close">×</button><div id="projectDetailContent"></div></div></div>
+<div class="projects-footnote" data-ar="كل الأرقام والإحصائيات تُعرض بعد اعتماد البيانات الموثقة لكل حملة." data-en="All figures are displayed once verified campaign data is provided.">كل الأرقام والإحصائيات تُعرض بعد اعتماد البيانات الموثقة لكل حملة.</div>
 <article class="project-card reveal"><div class="project-image"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85" alt="Ramadan food assistance"><span class="project-number">01</span></div><div class="project-content"><div class="project-type">HUMANITARIAN INITIATIVE</div><h3 data-ar="خيرات رمضان" data-en="Ramadan Food Initiative">خيرات رمضان</h3><p data-ar="مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان." data-en="A humanitarian initiative supporting families through Ramadan food basket distributions.">مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان.</p></div></article>
 <article class="project-card reveal delay-1"><div class="project-image"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Eid clothing initiative"><span class="project-number">02</span></div><div class="project-content"><div class="project-type">COMMUNITY INITIATIVE</div><h3 data-ar="كسوة العيد" data-en="Eid Clothing Initiative">كسوة العيد</h3><p data-ar="مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل." data-en="A community initiative bringing joy to children and promoting solidarity.">مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل.</p></div></article>
 <article class="project-card reveal delay-2"><div class="project-image"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Youth empowerment"><span class="project-number">03</span></div><div class="project-content"><div class="project-type">YOUTH DEVELOPMENT</div><h3 data-ar="مبادرات الشباب" data-en="Youth Initiatives">مبادرات الشباب</h3><p data-ar="مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم." data-en="Spaces and opportunities for young people to learn, participate and grow.">مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم.</p></div></article>
@@ -567,6 +606,7 @@ function applyLanguage(language){
  document.getElementById('heroDesc').textContent=isEnglish
  ?'A humanitarian and development organization empowering communities, supporting youth and creating opportunities for sustainable change.'
  :'منظمة إنسانية وتنموية تعمل على تمكين المجتمعات، ودعم الشباب، وصناعة فرص حقيقية للتغيير والتنمية المستدامة.';
+ renderProjects();
  document.getElementById('aboutTitle').innerHTML=isEnglish
  ?'We believe that <span>change starts with people.</span>'
  :'نحن نؤمن أن <span>التغيير يبدأ بالإنسان.</span>';
@@ -631,6 +671,50 @@ impactObserver.disconnect();
 },{threshold:.35});
 
 impactObserver.observe(document.querySelector('.impact'));
+
+/* PROJECTS DIRECTORY */
+const projectDetail=document.getElementById('projectDetail');
+const projectDetailContent=document.getElementById('projectDetailContent');
+let projectRecords=[];
+function projectText(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
+function projectImage(value){const url=String(value??'').trim();return url.startsWith('/')||url.startsWith('https://')||url.startsWith('http://')?url:'';}
+function projectStat(value,label){return Number.isFinite(Number(value))&&value!==null&&value!==''?'<div class="project-stat"><strong>'+Number(value).toLocaleString('en-US')+'</strong><span>'+label+'</span></div>':'';}
+function renderProjects(){
+ const grid=document.getElementById('managedContent'); if(!grid)return;
+ const isEn=document.documentElement.lang==='en';
+ grid.innerHTML=projectRecords.filter(p=>p&&p.status!=='Hidden').map((p,i)=>{
+  const title=isEn?(p.title_en||p.title):p.title;
+  const summary=isEn?(p.summary_en||p.summary):p.summary;
+  const img=projectImage(p.cover_image);
+  const count=Number(p.campaigns_count)||0;
+  return '<article class="project-card reveal" tabindex="0" role="button" data-project="'+projectText(p.slug)+'"><div class="project-image">'+(img?'<img src="'+projectText(img)+'" alt="'+projectText(title)+'" loading="lazy">':'<div class="project-image-placeholder"></div>')+'<span class="project-number">'+String(i+1).padStart(2,'0')+'</span></div><div class="project-content"><div class="project-type">'+projectText(p.category||'MULHIMUN INITIATIVE')+' · '+(count?count+' '+(isEn?'CAMPAIGNS':'حملات'):'')+'</div><h3>'+projectText(title)+'</h3><p>'+projectText(summary||'')+'</p><span class="project-open">'+(isEn?'Explore project ↗':'اكتشف المشروع ↗')+'</span></div></article>';
+ }).join('');
+ grid.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+}
+function openProject(slug){
+ const p=projectRecords.find(item=>item.slug===slug);if(!p)return;
+ const en=document.documentElement.lang==='en';
+ const title=en?(p.title_en||p.title):p.title;
+ const description=en?(p.description_en||p.description):(p.description||p.summary);
+ const campaigns=Array.isArray(p.campaigns)?p.campaigns:[];
+ const gallery=Array.isArray(p.gallery)?p.gallery:[];
+ const stats=en?[projectStat(p.households,'Families supported'),projectStat(p.beneficiaries,'Beneficiaries'),projectStat(p.volunteers,'Volunteers'),projectStat(p.participants,'Participants')]:[projectStat(p.households,'أسرة مستفيدة'),projectStat(p.beneficiaries,'مستفيد'),projectStat(p.volunteers,'متطوع'),projectStat(p.participants,'مشارك')];
+ const cover=projectImage(p.cover_image);
+ const archive=campaigns.length?campaigns.map(c=>'<div class="campaign-row"><strong>'+projectText(c.year||'')+'</strong><div><b>'+projectText(c.title||'')+'</b><p>'+projectText(c.summary||'')+'</p></div></div>').join(''):'<p class="project-detail-copy">'+(en?'Annual campaign details will be added as verified records become available.':'ستُضاف تفاصيل الحملات السنوية عند إدخال بياناتها الموثقة من لوحة التحكم.')+'</p>';
+ const photos=gallery.map(src=>projectImage(src)).filter(Boolean);
+ projectDetailContent.innerHTML=(cover?'<div class="project-detail-hero"><img src="'+projectText(cover)+'" alt="'+projectText(title)+'"></div>':'')+'<div class="project-detail-kicker">'+projectText(p.category||'MULHIMUN INITIATIVE')+' · '+(p.start_year?projectText(p.start_year)+' — ':'')+(en?'PROJECT PROFILE':'ملف المشروع')+'</div><h2 class="project-detail-title" id="projectDetailTitle">'+projectText(title)+'</h2><p class="project-detail-copy">'+projectText(description||'')+'</p><div class="project-stats">'+stats.join('')+'</div><section class="project-detail-section"><h3>'+(en?'Annual campaign archive':'أرشيف الحملات السنوية')+'</h3><div class="campaign-list">'+archive+'</div></section>'+(photos.length?'<section class="project-detail-section"><h3>'+(en?'Photo gallery':'معرض الصور')+'</h3><div class="project-gallery">'+photos.map(src=>'<img src="'+projectText(src)+'" alt="'+projectText(title)+'" loading="lazy">').join('')+'</div></section>':'')+'<div class="project-detail-links">'+(p.video_url?'<a href="'+projectText(p.video_url)+'" target="_blank" rel="noopener">'+(en?'Watch video':'مشاهدة الفيديو')+'</a>':'')+(p.campaign_url?'<a href="'+projectText(p.campaign_url)+'" target="_blank" rel="noopener">'+(en?'Campaign coverage':'رابط الحملة')+'</a>':'')+'</div>';
+ projectDetail.classList.add('open');projectDetail.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function closeProject(){projectDetail.classList.remove('open');projectDetail.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('managedContent').addEventListener('click',e=>{const card=e.target.closest('[data-project]');if(card)openProject(card.dataset.project);});
+document.getElementById('managedContent').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-project]')){e.preventDefault();openProject(e.target.dataset.project);}});
+projectDetail.addEventListener('click',e=>{if(e.target.closest('[data-close-project]'))closeProject();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProject();});
+async function loadProjects(){
+ try{const response=await fetch('data/projects.json',{cache:'no-store'});if(!response.ok)throw new Error('Projects unavailable');const data=await response.json();if(!Array.isArray(data))throw new Error('Invalid projects data');projectRecords=data;renderProjects();}
+ catch(error){console.warn('Project directory unavailable:',error);}
+}
+loadProjects();
 
 /* MANAGED WEBSITE CONTENT */
 async function loadManagedContent(){
