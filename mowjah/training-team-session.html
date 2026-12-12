@@ -71,7 +71,8 @@ body.english-version [dir="rtl"]{direction:ltr}
   document.body.style.fontFamily=en?'"DM Sans",sans-serif':'';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
-  nodes.forEach(node=>{const key=node.nodeValue.trim();if(translations[key]){if(!node.dataset.originalText)node.dataset.originalText=node.nodeValue;node.nodeValue=en?node.nodeValue.replace(key,translations[key]):node.dataset.originalText;}});
+  const originalTexts=new WeakMap();
+  nodes.forEach(node=>{const original=originalTexts.get(node)||node.nodeValue;const key=original.trim();if(translations[key]){if(!originalTexts.has(node))originalTexts.set(node,original);node.nodeValue=en?original.replace(key,translations[key]):original;}});
   document.querySelectorAll('[data-mawja-language]').forEach(btn=>btn.textContent=en?'العربية':'EN');
   document.querySelectorAll('[data-mulhimun-home]').forEach(a=>{a.textContent=en?'MULHIMUN':'ملهمون';a.href='../index.html?lang='+lang});
   if(!window.__mawjaOriginalTitle)window.__mawjaOriginalTitle=document.title;document.title=en?(translations[window.__mawjaOriginalTitle]||window.__mawjaOriginalTitle):window.__mawjaOriginalTitle;
