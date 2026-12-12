@@ -97,6 +97,36 @@ overflow:hidden
 .about-content .description{margin-top:15px}
 .text-link{display:inline-flex;gap:12px;align-items:center;margin-top:28px;color:#99753c;font-size:12px;font-weight:900;border-bottom:1px solid var(--gold);padding-bottom:8px}
 
+/* JOURNEY TIMELINE */
+.journey{background:var(--dark);color:white;overflow:hidden}
+.journey .tag{color:var(--gold2)}
+.journey .heading{color:white}
+.journey-intro{max-width:700px;color:#c5c1b9;font-size:14px;line-height:2.2;margin-bottom:55px}
+.journey-track{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+.journey-track:before{content:"";position:absolute;top:18px;right:16%;left:16%;height:1px;background:#c9a45c66}
+.journey-card{position:relative;padding-top:52px}
+.journey-dot{position:absolute;top:9px;right:28px;width:18px;height:18px;border:4px solid var(--dark);border-radius:50%;background:var(--gold2);box-shadow:0 0 0 1px var(--gold)}
+.journey-year{font:900 32px Manrope;color:var(--gold2);direction:ltr;text-align:right}
+.journey-card h3{font-size:19px;margin:8px 0}
+.journey-card p{font-size:12px;line-height:2;color:#c5c1b9;min-height:76px}
+.journey-photo{height:230px;margin-top:20px;overflow:hidden;border:1px solid #ffffff20}
+.journey-photo img{height:100%;transition:.6s}
+.journey-card:hover .journey-photo img{transform:scale(1.04)}
+.journey-note{font-size:10px;color:var(--gold2);margin-top:12px;letter-spacing:1px}
+body.en .journey-dot{right:auto;left:28px}
+body.en .journey-year{text-align:left}
+@media(max-width:700px){
+.journey-track{grid-template-columns:1fr;gap:30px}
+.journey-track:before{top:15px;bottom:20px;right:8px;left:auto;width:1px;height:auto}
+.journey-card{padding:0 38px 0 0}
+.journey-dot{top:8px;right:0}
+.journey-card p{min-height:0}
+.journey-photo{height:220px}
+body.en .journey-track:before{right:auto;left:8px}
+body.en .journey-card{padding:0 0 0 38px}
+body.en .journey-dot{left:0}
+}
+
 /* IMPACT COUNTERS */
 .impact{background:var(--dark);color:white;padding:70px 0}
 .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -330,6 +360,39 @@ body.en .image-caption{left:auto;right:-25px}
 </div>
 </section>
 
+<section class="section journey" id="journey">
+<div class="container">
+  <div class="tag">OUR JOURNEY · 2019—2024</div>
+  <h2 class="heading" data-ar="من فكرةٍ تطوعية إلى <span>منظمة رسمية.</span>" data-en="From a volunteer idea to <span>a registered organization.</span>">من فكرةٍ تطوعية إلى <span>منظمة رسمية.</span></h2>
+  <p class="journey-intro" data-ar="رحلة ملهمون بدأت بفكرة آمن بها مجموعة من الشباب، ثم تحولت إلى عمل تطوعي ومبادرات إنسانية ومجتمعية، وصولاً إلى التسجيل الرسمي." data-en="Mulhimun began as an idea shared by a group of young people, grew through volunteer work and humanitarian and community initiatives, and reached formal registration.">رحلة ملهمون بدأت بفكرة آمن بها مجموعة من الشباب، ثم تحولت إلى عمل تطوعي ومبادرات إنسانية ومجتمعية، وصولاً إلى التسجيل الرسمي.</p>
+  <div class="journey-track">
+    <article class="journey-card reveal">
+      <span class="journey-dot"></span>
+      <div class="journey-year">2019</div>
+      <h3 data-ar="بداية الفكرة" data-en="The idea begins">بداية الفكرة</h3>
+      <p data-ar="في نهاية عام 2019، بدأت فكرة تأسيس فريق تطوعي يؤمن بقدرة المبادرات المجتمعية على إحداث فرق." data-en="At the end of 2019, the idea took shape: to establish a volunteer team believing in the power of community action.">في نهاية عام 2019، بدأت فكرة تأسيس فريق تطوعي يؤمن بقدرة المبادرات المجتمعية على إحداث فرق.</p>
+      <div class="journey-note">THE FIRST STEP</div>
+    </article>
+    <article class="journey-card reveal delay-1">
+      <span class="journey-dot"></span>
+      <div class="journey-year">2020</div>
+      <h3 data-ar="انطلاق الفريق والعمل الميداني" data-en="The team takes action">انطلاق الفريق والعمل الميداني</h3>
+      <p data-ar="انطلق الفريق وبدأ تنفيذ الأعمال التطوعية والإغاثية والمبادرات الإنسانية، والعمل بالقرب من احتياجات المجتمع." data-en="The team began its volunteer and relief work, launching humanitarian initiatives and responding to community needs.">انطلق الفريق وبدأ تنفيذ الأعمال التطوعية والإغاثية والمبادرات الإنسانية، والعمل بالقرب من احتياجات المجتمع.</p>
+      <div class="journey-photo"><img src="assets/uploads/مقتطفات%20من%20الحملة%20التكميلة%20لفريق%20ملهمون%20أربيل،%20لحملة%20شتاء%20العراق%20الدافئ%20بعد%20موجة%20الب(.webp" alt="Mulhimun volunteer team during a humanitarian campaign" loading="lazy"></div>
+      <div class="journey-note">VOLUNTEER WORK · HUMANITARIAN ACTION</div>
+    </article>
+    <article class="journey-card reveal delay-2">
+      <span class="journey-dot"></span>
+      <div class="journey-year">2024</div>
+      <h3 data-ar="التسجيل الرسمي" data-en="Official registration">التسجيل الرسمي</h3>
+      <p data-ar="في عام 2024، سُجلت ملهمون رسمياً لدى دائرة المنظمات غير الحكومية في حكومة إقليم كردستان، لتبدأ مرحلة مؤسسية جديدة." data-en="In 2024, Mulhimun was officially registered with the Department of NGOs of the Kurdistan Regional Government, marking a new institutional chapter.">في عام 2024، سُجلت ملهمون رسمياً لدى دائرة المنظمات غير الحكومية في حكومة إقليم كردستان، لتبدأ مرحلة مؤسسية جديدة.</p>
+      <div class="journey-photo"><img src="assets/uploads/بكل%20فخر%20وامتنان،%20نعلن%20اليوم%20عن%20محطة%20فارقة%20في%20مسيرتنا%20في%20ملهمون.%20استلمنا%20شهادة%20التسجيل(.webp" alt="Mulhimun receiving its official registration certificate" loading="lazy"></div>
+      <div class="journey-note">OFFICIAL REGISTRATION</div>
+    </article>
+  </div>
+</div>
+</section>
+
 <section class="impact">
 <div class="container impact-grid">
 <div class="impact-item reveal">
@@ -346,7 +409,7 @@ body.en .image-caption{left:auto;right:-25px}
 </div>
 <div class="impact-item reveal delay-3">
 <div class="impact-number" data-target="2024" data-suffix="">0</div>
-<div class="impact-label" data-ar="عام التأسيس" data-en="Year Established">عام التأسيس</div>
+<div class="impact-label" data-ar="عام التسجيل الرسمي" data-en="Official Registration">عام التسجيل الرسمي</div>
 </div>
 </div>
 </section>
