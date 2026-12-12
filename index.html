@@ -486,42 +486,36 @@ document.getElementById('navLinks').classList.remove('open');
 
 /* LANGUAGE */
 let currentLanguage='ar';
-function toggleLanguage(){
-currentLanguage=currentLanguage==='ar'?'en':'ar';
-const isEnglish=currentLanguage==='en';
-document.documentElement.lang=currentLanguage;
-document.documentElement.dir=isEnglish?'ltr':'rtl';
-document.body.classList.toggle('en',isEnglish);
-
-document.querySelectorAll('[data-ar]').forEach(element=>{
-element.innerHTML=isEnglish?element.dataset.en:element.dataset.ar;
-});
-
-document.getElementById('langBtn').textContent=isEnglish?'AR':'EN';
- try{localStorage.setItem('mawja-language',currentLanguage)}catch(e){}
- document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
-
-
-document.getElementById('heroTitle').innerHTML=isEnglish
-?'We believe in people,<br>creating <span>impact for tomorrow.</span>'
-:'نؤمن بالإنسان،<br>ونصنع <span>أثراً للمستقبل.</span>';
-
-document.getElementById('heroDesc').textContent=isEnglish
-?'A humanitarian and development organization empowering communities, supporting youth and creating opportunities for sustainable change.'
-:'منظمة إنسانية وتنموية تعمل على تمكين المجتمعات، ودعم الشباب، وصناعة فرص حقيقية للتغيير والتنمية المستدامة.';
-
-document.getElementById('aboutTitle').innerHTML=isEnglish
-?'We believe that <span>change starts with people.</span>'
-:'نحن نؤمن أن <span>التغيير يبدأ بالإنسان.</span>';
-
-document.getElementById('aboutDesc').textContent=isEnglish
-?'Mulhimun is a humanitarian and development organization working towards positive and sustainable change through humanitarian initiatives, youth empowerment, community participation and partnerships.'
-:'ملهمون منظمة إنسانية وتنموية تسعى إلى إحداث تغيير إيجابي ومستدام. نعمل على دعم المبادرات الإنسانية، وتمكين الشباب، وتعزيز المشاركة المجتمعية، وبناء الشراكات التي تساهم في تطوير المجتمعات.';
-
- document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
+function applyLanguage(language){
+ currentLanguage=language==='en'?'en':'ar';
+ const isEnglish=currentLanguage==='en';
+ document.documentElement.lang=currentLanguage;
+ document.documentElement.dir=isEnglish?'ltr':'rtl';
+ document.body.classList.toggle('en',isEnglish);
+ document.querySelectorAll('[data-ar]').forEach(element=>{
+  element.innerHTML=isEnglish?(element.dataset.en||element.dataset.ar):element.dataset.ar;
+ });
+ document.getElementById('langBtn').textContent=isEnglish?'AR':'EN';
+ try{localStorage.setItem('site-language',currentLanguage);localStorage.setItem('mawja-language',currentLanguage)}catch(e){}
+ document.querySelectorAll('a[href="mowjah/index.html"],a[href^="mowjah/index.html?"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
+ document.getElementById('heroTitle').innerHTML=isEnglish
+ ?'We believe in people,<br>creating <span>impact for tomorrow.</span>'
+ :'نؤمن بالإنسان،<br>ونصنع <span>أثراً للمستقبل.</span>';
+ document.getElementById('heroDesc').textContent=isEnglish
+ ?'A humanitarian and development organization empowering communities, supporting youth and creating opportunities for sustainable change.'
+ :'منظمة إنسانية وتنموية تعمل على تمكين المجتمعات، ودعم الشباب، وصناعة فرص حقيقية للتغيير والتنمية المستدامة.';
+ document.getElementById('aboutTitle').innerHTML=isEnglish
+ ?'We believe that <span>change starts with people.</span>'
+ :'نحن نؤمن أن <span>التغيير يبدأ بالإنسان.</span>';
+ document.getElementById('aboutDesc').textContent=isEnglish
+ ?'Mulhimun is a humanitarian and development organization working towards positive and sustainable change through humanitarian initiatives, youth empowerment, community participation and partnerships.'
+ :'ملهمون منظمة إنسانية وتنموية تسعى إلى إحداث تغيير إيجابي ومستدام. نعمل على دعم المبادرات الإنسانية، وتمكين الشباب، وتعزيز المشاركة المجتمعية، وبناء الشراكات التي تساهم في تطوير المجتمعات.';
 }
-
-if(new URLSearchParams(location.search).get('lang')==='en') toggleLanguage();
+function toggleLanguage(){applyLanguage(currentLanguage==='ar'?'en':'ar');}
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+let savedLanguage='ar';
+try{savedLanguage=localStorage.getItem('site-language')||localStorage.getItem('mawja-language')||'ar'}catch(e){}
+applyLanguage(requestedLanguage==='en'||requestedLanguage==='ar'?requestedLanguage:savedLanguage);
 
 /* SCROLL REVEAL */
 const observer=new IntersectionObserver((entries)=>{
