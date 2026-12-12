@@ -499,9 +499,6 @@ element.innerHTML=isEnglish?element.dataset.en:element.dataset.ar;
 
 document.getElementById('langBtn').textContent=isEnglish?'AR':'EN';
  try{localStorage.setItem('mawja-language',currentLanguage)}catch(e){}
- const gt='/ar/'+currentLanguage;
- document.cookie='googtrans='+gt+';path=/';
- document.cookie='googtrans='+gt+';path=/;domain='+location.hostname;
  document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
 
 
