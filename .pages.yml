@@ -1,0 +1,38 @@
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+content:
+  - name: website_content
+    label: Website Content
+    type: file
+    path: data/content.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: image
+        label: Cover Image
+        type: image
+      - name: description
+        label: Description
+        type: text
+      - name: published
+        label: Published
+        type: boolean
+      - name: featured
+        label: Featured
+        type: boolean
+
+settings:
+  content:
+    merge: true
