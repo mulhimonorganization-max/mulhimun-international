@@ -34,6 +34,39 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 body.english-version{font-family:"DM Sans",sans-serif!important}
 body.english-version [dir="rtl"]{direction:ltr}
 @media(max-width:700px){.mawja-global-controls{gap:6px}.mawja-global-controls a,.mawja-lang-btn{min-height:34px;padding:7px 10px;font-size:10px}}
+
+/* Mobile English layout: prevent horizontal page overflow */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body.english-version{direction:ltr;text-align:left}
+body.english-version *{min-width:0}
+body.english-version img,body.english-version svg,body.english-version video,body.english-version iframe{max-width:100%}
+body.english-version .container,
+body.english-version .wrap,
+body.english-version .hero,
+body.english-version main,
+body.english-version section,
+body.english-version footer{max-width:100%;min-width:0}
+@media(max-width:700px){
+ body.english-version .hero-grid,
+ body.english-version .about-grid,
+ body.english-version .program-grid,
+ body.english-version .content-grid,
+ body.english-version .events-panel,
+ body.english-version .training-feature,
+ body.english-version .latest-training-card,
+ body.english-version .feature,
+ body.english-version .feature-card,
+ body.english-version .photos,
+ body.english-version .grid{grid-template-columns:minmax(0,1fr)!important}
+ body.english-version .container,
+ body.english-version .wrap{width:calc(100% - 32px)!important;margin-left:auto!important;margin-right:auto!important}
+ body.english-version .hero-copy,
+ body.english-version p,
+ body.english-version h1,
+ body.english-version h2,
+ body.english-version h3{overflow-wrap:anywhere}
+ body.english-version .nav-links{left:0;right:0;width:100%;max-width:100%;box-sizing:border-box}
+}
 </style>
 </head>
 <body>
