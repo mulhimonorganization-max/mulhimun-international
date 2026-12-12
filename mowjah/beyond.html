@@ -26,9 +26,19 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 @media(max-width:580px){.wrap{width:min(100% - 32px,1160px)}.nav{min-height:68px}.back{font-size:11px;padding:9px 12px}.hero{padding:52px 0 32px}.hero-copy{font-size:14px}.feature{padding-bottom:42px}.feature-card{border-radius:21px}.feature-art{min-height:205px}.feature-copy{padding:25px}.library-head{display:block}.library-head p{margin-top:8px}.grid{grid-template-columns:1fr;gap:14px}.cover{height:165px}.card p{min-height:0}.note{display:block;padding:19px}.note p{margin-top:7px}.modal{padding:10px}.modal-panel{border-radius:15px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
+<style>
+.mawja-global-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.mawja-global-controls a,.mawja-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(75,0,145,.22);border-radius:999px;background:rgba(255,255,255,.8);color:#4B0091;font:700 11px "DM Sans",sans-serif;white-space:nowrap}
+.mawja-lang-btn{cursor:pointer}
+#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
+.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
+body{top:0!important}
+.goog-logo-link,.goog-te-gadget{font-size:0!important}
+@media(max-width:700px){.mawja-global-controls{gap:6px}.mawja-global-controls a,.mawja-lang-btn{min-height:34px;padding:7px 10px;font-size:10px}}
+</style>
 </head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">م</span><span>موجة<small>MAWJA · MEDIA FOR CHANGE</small></span></a><a class="back" href="index.html#content">العودة إلى الرئيسية ↗</a></div></header>
+<header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">م</span><span>موجة<small>MAWJA · MEDIA FOR CHANGE</small></span></a><div class="mawja-global-controls"><a href="../index.html?lang=ar" data-mulhimun-home>ملهمون</a><button class="mawja-lang-btn" type="button" data-mawja-language>EN</button><a class="back" href="index.html#content">العودة إلى الرئيسية ↗</a></div></div></header>
 <main>
 <section class="hero"><div class="wrap hero-inner"><div><span class="eyebrow">MAWJA / BEYOND — DIGITAL EDITION</span><h1>ما وراء <span>الفكرة.</span></h1><p class="hero-copy">من الشرح إلى التطبيق، ومن التجربة إلى المعرفة؛ نقترب من تفاصيل التدريب ونستمع إلى الأشخاص الذين يصنعون التعلّم داخل موجة. مساحة مرئية تحفظ الأفكار، الأصوات، واللحظات التي تستحق أن تُروى.</p></div><div class="issue-mark">STORIES<br>BEHIND<br>THE IDEAS</div></div></section>
 <section class="feature"><div class="wrap"><article class="feature-card"><div class="feature-art" aria-label="غلاف فيديو مختار"><span class="feature-label">EDITOR'S PICK · VIDEO 01</span><span class="play-symbol" aria-hidden="true">▶</span><span class="feature-no">01</span></div><div class="feature-copy"><span class="kicker">جلسات التعلّم والتطبيق</span><h2>من داخل التجربة: شرح المدربة</h2><p>نبدأ من لحظة مشاركة المعرفة؛ مقطع من شرح المدربة خلال التدريب، يفتح نافذة على رحلة التعلّم وتبادل الخبرات.</p><button class="watch" type="button" data-video="01-trainer-explanation.mp4" data-title="شرح المدربة – الجزء الأول" data-caption="مقطع من شرح المدربة خلال التدريب.">شاهد الفيديو <span aria-hidden="true">←</span></button></div></article></div></section>
@@ -66,6 +76,41 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   const filter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(function(item){item.setAttribute('aria-pressed',String(item===button));});
   document.querySelectorAll('.card').forEach(function(card){card.hidden=filter!=='all'&&card.dataset.category!==filter;});
  });});
+})();
+</script>
+<div id="google_translate_element" aria-hidden="true"></div>
+<script>
+(function(){
+  function setLanguageCookie(lang){
+    var value='/ar/'+lang;
+    document.cookie='googtrans='+value+';path=/';
+    document.cookie='googtrans='+value+';path=/;domain='+location.hostname;
+    try{localStorage.setItem('mawja-language',lang)}catch(e){}
+  }
+  function getLanguage(){
+    try{return localStorage.getItem('mawja-language')||'ar'}catch(e){return 'ar'}
+  }
+  var params=new URLSearchParams(location.search);
+  var requested=params.get('lang');
+  if(requested==='en'||requested==='ar'){
+    setLanguageCookie(requested);
+    params.delete('lang');
+    var clean=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
+    history.replaceState({},'',clean);
+  }
+  window.googleTranslateElementInit=function(){
+    new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'ar,en',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
+  };
+  document.addEventListener('DOMContentLoaded',function(){
+    var btn=document.querySelector('[data-mawja-language]');
+    if(btn){btn.textContent=getLanguage()==='en'?'العربية':'EN';btn.addEventListener('click',function(){
+      var next=getLanguage()==='en'?'ar':'en';setLanguageCookie(next);location.reload();
+    });}
+    document.querySelectorAll('[data-mulhimun-home]').forEach(function(a){
+      a.href='../index.html?lang='+getLanguage();
+    });
+  });
+  var g=document.createElement('script');g.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';g.async=true;document.head.appendChild(g);
 })();
 </script>
 </body></html>
