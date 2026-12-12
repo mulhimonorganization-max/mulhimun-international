@@ -377,7 +377,7 @@ body.en .image-caption{left:auto;right:-25px}
 <div><div class="tag">OUR INITIATIVES</div><h2 class="heading" data-ar="من الفكرة إلى <span>الأثر.</span>" data-en="From ideas to <span>impact.</span>">من الفكرة إلى <span>الأثر.</span></h2></div>
 <p class="description" data-ar="مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية." data-en="Initiatives and projects reflecting our commitment to humanitarian action and community development.">مبادرات ومشاريع تجسد التزامنا بالعمل الإنساني والتنمية المجتمعية.</p>
 </div>
-<div class="projects-grid">
+<div class="projects-grid" id="managedContent">
 <article class="project-card reveal"><div class="project-image"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85" alt="Ramadan food assistance"><span class="project-number">01</span></div><div class="project-content"><div class="project-type">HUMANITARIAN INITIATIVE</div><h3 data-ar="خيرات رمضان" data-en="Ramadan Food Initiative">خيرات رمضان</h3><p data-ar="مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان." data-en="A humanitarian initiative supporting families through Ramadan food basket distributions.">مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان.</p></div></article>
 <article class="project-card reveal delay-1"><div class="project-image"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Eid clothing initiative"><span class="project-number">02</span></div><div class="project-content"><div class="project-type">COMMUNITY INITIATIVE</div><h3 data-ar="كسوة العيد" data-en="Eid Clothing Initiative">كسوة العيد</h3><p data-ar="مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل." data-en="A community initiative bringing joy to children and promoting solidarity.">مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل.</p></div></article>
 <article class="project-card reveal delay-2"><div class="project-image"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Youth empowerment"><span class="project-number">03</span></div><div class="project-content"><div class="project-type">YOUTH DEVELOPMENT</div><h3 data-ar="مبادرات الشباب" data-en="Youth Initiatives">مبادرات الشباب</h3><p data-ar="مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم." data-en="Spaces and opportunities for young people to learn, participate and grow.">مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم.</p></div></article>
@@ -568,6 +568,54 @@ impactObserver.disconnect();
 },{threshold:.35});
 
 impactObserver.observe(document.querySelector('.impact'));
+
+/* MANAGED WEBSITE CONTENT */
+async function loadManagedContent(){
+  const grid=document.getElementById('managedContent');
+  if(!grid)return;
+  try{
+    const response=await fetch('data/content.json',{cache:'no-store'});
+    if(!response.ok)throw new Error('Content could not be loaded');
+    const items=await response.json();
+    if(!Array.isArray(items))throw new Error('Invalid content format');
+    const published=items.filter(item=>item&&item.published===true);
+    if(!published.length)return;
+
+    const safeText=value=>String(value??'').replace(/[&<>"']/g,char=>({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[char]));
+    const safeImage=value=>{
+      const url=String(value??'').trim();
+      if(url.startsWith('/')||url.startsWith('https://')||url.startsWith('http://'))return url;
+      return '';
+    };
+    grid.innerHTML=published
+      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))
+      .map((item,index)=>{
+        const image=safeImage(item.image);
+        const category=safeText(item.category||'MULHIMUN UPDATE');
+        const title=safeText(item.title||'');
+        const description=safeText(item.description||'');
+        const date=item.date?safeText(item.date):'';
+        return `<article class="project-card reveal">
+          <div class="project-image">
+            ${image?`<img src="${safeText(image)}" alt="${title}" loading="lazy">`:''}
+            <span class="project-number">${String(index+1).padStart(2,'0')}</span>
+          </div>
+          <div class="project-content">
+            <div class="project-type">${category}${date?' · '+date:''}</div>
+            <h3>${title}</h3>
+            <p>${description}</p>
+          </div>
+        </article>`;
+      }).join('');
+    grid.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
+  }catch(error){
+    console.warn('Managed content is not available yet:',error);
+  }
+}
+loadManagedContent();
+
 </script>
 </body>
   </html>
