@@ -7,19 +7,108 @@
     "start_year": 2020,
     "campaigns_count": 6,
     "status": "Ongoing",
-    "summary": "مبادرة إنسانية مستمرة لدعم الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، نُفذت عبر حملات متعددة على مدار السنوات.",
+    "summary": "مبادرة إنسانية أطلقتها ملهمون عام 2020، تهدف إلى دعم الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، من خلال حملات سنوية متواصلة تعزز قيم التكافل والتضامن المجتمعي. ",
     "summary_en": "An ongoing humanitarian initiative supporting families with food assistance during Ramadan through campaigns delivered over the years.",
     "description": "بدأت مبادرة خيرات رمضان ضمن مسيرة ملهمون التطوعية، وتواصلت عبر حملات متعددة لدعم الأسر خلال شهر رمضان. يمكن إضافة تفاصيل كل حملة سنوية وإحصاءاتها وصورها بشكل مستقل.",
-    "description_en": "The Ramadan Food Initiative grew from Mulhimun's volunteer beginnings and continued through multiple campaigns supporting families during Ramadan. Details, figures and media for each annual campaign can be added separately.",
-    "cover_image": "",
-    "households": null,
-    "beneficiaries": null,
-    "volunteers": null,
-    "participants": null,
-    "video_url": "",
-    "campaign_url": "",
-    "gallery": [],
-    "campaigns": []
+    "description_en": "The Ramadan Food Initiative began as part of Mulhimun's volunteer journey in 2020. Since then, it has continued through multiple annual campaigns aimed at supporting families and providing essential food assistance during the holy month of Ramadan.\n\nEach campaign represents a continued commitment to humanitarian action, community solidarity, and supporting families in need. The initiative's annual campaigns can be explored through their individual stories, photographs, videos, and verified impact data.",
+    "cover_image": "/assets/uploads/IMG-20261212-WA0031.jpg",
+    "households": 450,
+    "beneficiaries": 3000,
+    "volunteers": 80,
+    "participants": 30,
+    "campaigns": [
+      {
+        "year": 2020,
+        "title": "حملة خيرات رمضان ",
+        "summary": "ضمن مسيرة ملهمون التطوعية، انطلقت حملة خيرات رمضان لعام 2020 بهدف مساندة الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، وتعزيز قيم التكافل والتضامن المجتمعي.",
+        "households": 100,
+        "beneficiaries": 550,
+        "volunteers": 15,
+        "participants": 5,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0033.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/CcYvhl3jKAl/?hvrq=MXE4NHZrbHRiZXdzcw=="
+      },
+      {
+        "year": 2021,
+        "title": "حملة خيرات رمضان ",
+        "summary": "واصلت ملهمون تنفيذ حملة خيرات رمضان لعام 2021، بهدف دعم الأسر وتوفير الاحتياجات الغذائية خلال الشهر الفضيل، امتداداً لجهود الفريق التطوعية وتعزيزاً لقيم التكافل المجتمعي.",
+        "households": 80,
+        "beneficiaries": 400,
+        "volunteers": 20,
+        "participants": 5,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0034.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/CcaLj9DjOKu/?fqnt=d2FwcHJiMHBkdmFo"
+      },
+      {
+        "year": 2022,
+        "title": "حملة  خيرات رمضان ",
+        "summary": "واصلت ملهمون تنفيذ مبادرة خيرات رمضان لعام 2022، من خلال حملة إنسانية تهدف إلى مساندة الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، وترسيخ قيم التعاون والتكافل المجتمعي.",
+        "households": 50,
+        "beneficiaries": 257,
+        "volunteers": 10,
+        "participants": 10,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0036.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/Ccn-Qvnj-T3/?knvt=a2c2ZXF3dnYyb2Fs"
+      },
+      {
+        "year": 2023,
+        "title": "حملة خيرات رمضان ",
+        "summary": "استمرت ملهمون في تنفيذ حملة خيرات رمضان لعام 2023، مواصلةً جهودها الإنسانية لدعم الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، وتعزيز روح التضامن والتكافل داخل المجتمع.",
+        "households": 80,
+        "beneficiaries": 400,
+        "volunteers": 11,
+        "participants": 8,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0037.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/CqgXPmnj6sB/?hvrq=MWlncDkzbjU0dDlscg=="
+      },
+      {
+        "year": 2024,
+        "title": "حملة خيرات رمضان ",
+        "summary": "واصلت ملهمون مسيرتها في تنفيذ حملة خيرات رمضان لعام 2024، من خلال مبادرة إنسانية تهدف إلى مساندة الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان، وتعزيز قيم التكافل والتضامن المجتمعي.",
+        "households": 95,
+        "beneficiaries": 510,
+        "volunteers": 22,
+        "participants": 6,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0038.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/C4oF6rEKoEK/?jplx=MTJkbzg2bDkwcDYzOA=="
+      },
+      {
+        "year": 2025,
+        "title": "حملة خيرات رمضان ",
+        "summary": "واصلت ملهمون تنفيذ حملة خيرات رمضان لعام 2025، امتداداً لجهودها الإنسانية في دعم الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان المبارك، وتعزيز قيم التكافل والتضامن المجتمعي.",
+        "households": 70,
+        "beneficiaries": 100,
+        "volunteers": 25,
+        "participants": 3,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0039.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/DHN8LoLMBi2/?jplx=ajZ6NHYwem9wcjFw"
+      },
+      {
+        "year": 2026,
+        "title": "حملة خيرات رمضان ",
+        "summary": "واصلت ملهمون مسيرتها في تنفيذ حملة خيرات رمضان لعام 2026، من خلال جهود إنسانية تهدف إلى دعم الأسر وتوفير الاحتياجات الغذائية خلال شهر رمضان المبارك، وترسيخ قيم التكافل والتضامن المجتمعي.",
+        "households": 100,
+        "beneficiaries": 600,
+        "volunteers": 30,
+        "participants": 5,
+        "images": [
+          "/assets/uploads/IMG-20261212-WA0040.jpg"
+        ],
+        "video_url": "https://www.instagram.com/reel/DVOzKUkDNFF/?cnvx=MXB5MzJxemVhcTZpNg=="
+      }
+    ]
   },
   {
     "slug": "eid-clothing",
@@ -31,15 +120,6 @@
     "summary": "مبادرة مجتمعية تهدف إلى توفير الملابس وإدخال الفرحة إلى قلوب الأطفال والأسر، عبر حملات نُفذت في سنوات متعددة.",
     "summary_en": "A community initiative providing clothing and bringing joy to children and families through campaigns delivered across multiple years.",
     "description": "تُعد كسوة العيد من المبادرات المجتمعية لملهمون، ونُفذت عبر خمس حملات. يمكن توثيق كل حملة سنوية بصورها وأعداد الأسر والمستفيدين والمتطوعين.",
-    "description_en": "Eid Clothing is one of Mulhimun's community initiatives and has been delivered through five campaigns. Each annual campaign can be documented with photos and verified figures for families, beneficiaries and volunteers.",
-    "cover_image": "",
-    "households": null,
-    "beneficiaries": null,
-    "volunteers": null,
-    "participants": null,
-    "video_url": "",
-    "campaign_url": "",
-    "gallery": [],
-    "campaigns": []
+    "description_en": "Eid Clothing is one of Mulhimun's community initiatives and has been delivered through five campaigns. Each annual campaign can be documented with photos and verified figures for families, beneficiaries and volunteers."
   }
 ]
