@@ -480,9 +480,7 @@ body.en .image-caption{left:auto;right:-25px}
 <div class="projects-grid" id="managedContent"></div>
 <div class="project-detail" id="projectDetail" aria-hidden="true"><div class="project-detail-backdrop" data-close-project></div><div class="project-detail-panel" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle"><button class="project-detail-close" type="button" data-close-project aria-label="Close">×</button><div id="projectDetailContent"></div></div></div>
 <div class="projects-footnote" data-ar="كل الأرقام والإحصائيات تُعرض بعد اعتماد البيانات الموثقة لكل حملة." data-en="All figures are displayed once verified campaign data is provided.">كل الأرقام والإحصائيات تُعرض بعد اعتماد البيانات الموثقة لكل حملة.</div>
-<article class="project-card reveal"><div class="project-image"><img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=900&q=85" alt="Ramadan food assistance"><span class="project-number">01</span></div><div class="project-content"><div class="project-type">HUMANITARIAN INITIATIVE</div><h3 data-ar="خيرات رمضان" data-en="Ramadan Food Initiative">خيرات رمضان</h3><p data-ar="مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان." data-en="A humanitarian initiative supporting families through Ramadan food basket distributions.">مبادرة إنسانية لدعم الأسر من خلال توزيع السلال الغذائية خلال شهر رمضان.</p></div></article>
-<article class="project-card reveal delay-1"><div class="project-image"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=900&q=85" alt="Eid clothing initiative"><span class="project-number">02</span></div><div class="project-content"><div class="project-type">COMMUNITY INITIATIVE</div><h3 data-ar="كسوة العيد" data-en="Eid Clothing Initiative">كسوة العيد</h3><p data-ar="مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل." data-en="A community initiative bringing joy to children and promoting solidarity.">مبادرة مجتمعية تهدف إلى إدخال الفرحة إلى قلوب الأطفال وتعزيز التكافل.</p></div></article>
-<article class="project-card reveal delay-2"><div class="project-image"><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=900&q=85" alt="Youth empowerment"><span class="project-number">03</span></div><div class="project-content"><div class="project-type">YOUTH DEVELOPMENT</div><h3 data-ar="مبادرات الشباب" data-en="Youth Initiatives">مبادرات الشباب</h3><p data-ar="مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم." data-en="Spaces and opportunities for young people to learn, participate and grow.">مساحات وفرص تتيح للشباب التعلم والمشاركة وتطوير قدراتهم.</p></div></article>
+
 </div>
 </div>
 </section>
@@ -565,6 +563,7 @@ body.en .image-caption{left:auto;right:-25px}
 </footer>
 
 <script>
+var projectRecords=[];
 /* LOADER */
 window.addEventListener('load',()=>{
 setTimeout(()=>document.getElementById('loader').classList.add('hide'),500);
@@ -675,7 +674,6 @@ impactObserver.observe(document.querySelector('.impact'));
 /* PROJECTS DIRECTORY */
 const projectDetail=document.getElementById('projectDetail');
 const projectDetailContent=document.getElementById('projectDetailContent');
-let projectRecords=[];
 function projectText(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function projectImage(value){const url=String(value??'').trim();return url.startsWith('/')||url.startsWith('https://')||url.startsWith('http://')?url:'';}
 function projectStat(value,label){return Number.isFinite(Number(value))&&value!==null&&value!==''?'<div class="project-stat"><strong>'+Number(value).toLocaleString('en-US')+'</strong><span>'+label+'</span></div>':'';}
