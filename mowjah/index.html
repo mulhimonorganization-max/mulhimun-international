@@ -252,16 +252,7 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
-<style>
-.mawja-global-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.mawja-global-controls a,.mawja-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(75,0,145,.22);border-radius:999px;background:rgba(255,255,255,.8);color:#4B0091;font:700 11px "DM Sans",sans-serif;white-space:nowrap}
-.mawja-lang-btn{cursor:pointer}
-#google_translate_element{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
-.goog-te-banner-frame,.skiptranslate iframe{display:none!important}
-body{top:0!important}
-.goog-logo-link,.goog-te-gadget{font-size:0!important}
-@media(max-width:700px){.mawja-global-controls{gap:6px}.mawja-global-controls a,.mawja-lang-btn{min-height:34px;padding:7px 10px;font-size:10px}}
-</style>
+
 </head>
 <body>
   <a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
@@ -532,39 +523,28 @@ body{top:0!important}
     document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
-<div id="google_translate_element" aria-hidden="true"></div>
+
 <script>
 (function(){
-  function setLanguageCookie(lang){
-    var value='/ar/'+lang;
-    document.cookie='googtrans='+value+';path=/';
-    document.cookie='googtrans='+value+';path=/;domain='+location.hostname;
-    try{localStorage.setItem('mawja-language',lang)}catch(e){}
-  }
-  function getLanguage(){
-    try{return localStorage.getItem('mawja-language')||'ar'}catch(e){return 'ar'}
-  }
-  var params=new URLSearchParams(location.search);
-  var requested=params.get('lang');
-  if(requested==='en'||requested==='ar'){
-    setLanguageCookie(requested);
-    params.delete('lang');
-    var clean=location.pathname+(params.toString()?'?'+params.toString():'')+location.hash;
-    history.replaceState({},'',clean);
-  }
-  window.googleTranslateElementInit=function(){
-    new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'ar,en',autoDisplay:false,layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');
-  };
-  document.addEventListener('DOMContentLoaded',function(){
-    var btn=document.querySelector('[data-mawja-language]');
-    if(btn){btn.textContent=getLanguage()==='en'?'العربية':'EN';btn.addEventListener('click',function(){
-      var next=getLanguage()==='en'?'ar':'en';setLanguageCookie(next);location.reload();
-    });}
-    document.querySelectorAll('[data-mulhimun-home]').forEach(function(a){
-      a.href='../index.html?lang='+getLanguage();
-    });
-  });
-  var g=document.createElement('script');g.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';g.async=true;document.head.appendChild(g);
+ const translations={"موجة":"MAWJA","عن موجة":"About MAWJA","برامجنا":"Our Programs","المحتوى":"Content","الفعاليات":"Events","التدريبات":"Training","تواصل معنا":"Contact","كن جزءاً من الموجة":"Be Part of the Wave","اكتشف موجة":"Discover MAWJA","تعرّف على برامجنا":"Explore Our Programs","تجاوز إلى المحتوى":"Skip to content","العودة إلى الرئيسية ↗":"Back to Home ↗","العودة إلى الرئيسية ←":"Back to Home ←","العودة إلى الرئيسية":"Back to Home","سياسة الخصوصية":"Privacy Policy","العودة إلى التدريبات ↗":"Back to Training ↗","العودة إلى منصة موجة":"Back to MAWJA","ملهمون":"MULHIMUN","أفكار تُلهم":"Ideas that Inspire","أصوات تستحق أن تُسمع":"Voices Worth Hearing","معرفة بلا حدود":"Knowledge Without Limits","شباب · حوار · مستقبل":"Youth · Dialogue · Future","لسنا مجرد منصة.":"We Are More Than a Platform.","نحن مساحة لما يستحق أن يُقال.":"We Are a Space for What Deserves to Be Heard.","نؤمن أن الإعلام يبدأ بسؤال جيد، وأن الحوار الصادق يفتح طرقاً جديدة للفهم والعمل المشترك.":"We believe media begins with a good question, and honest dialogue opens new paths to understanding and collaboration.","نصنع محتوى يقرّب المعرفة من الناس، ويضع الإنسان والتجربة والفكرة في قلب الحكاية.":"We create content that brings knowledge closer to people, placing human stories, lived experiences and ideas at the heart of every story.","نمنح الفكرة مساحة، والصوت فرصة، والمعرفة طريقاً إلى التأثير.":"We give ideas room to grow, voices a chance to be heard, and knowledge a path to impact.","موجة منصة إعلامية شبابية تعمل على إنتاج محتوى هادف ومساحات حوارية، وتعزيز التفكير النقدي، وفتح المجال أمام الشباب لمشاركة أفكارهم وتجاربهم ورؤيتهم للمستقبل. نرى الإعلام مسؤولية ثقافية ومجتمعية، وأداة للتفاهم واحترام التنوع ومواجهة الصور النمطية وخطاب الكراهية.":"MAWJA is a youth-led media platform producing purposeful content and spaces for dialogue. We promote critical thinking and create opportunities for young people to share their ideas, experiences and visions for the future. We see media as a cultural and social responsibility: a tool for understanding, respecting diversity, challenging stereotypes and countering hate speech.","الحوار":"Dialogue","نصغي إلى وجهات النظر المختلفة ونصنع مساحات للنقاش المسؤول والبنّاء.":"We listen to different perspectives and create spaces for responsible, constructive discussion.","المعرفة":"Knowledge","نقدّم الأفكار والقضايا بلغة واضحة، ونشجّع الفضول والبحث والتفكير النقدي.":"We present ideas and issues in clear language, encouraging curiosity, research and critical thinking.","التأثير":"Impact","نربط المحتوى بالواقع ونشجّع المبادرات التي تترك أثراً إيجابياً في المجتمع.":"We connect content with real life and encourage initiatives that make a positive difference in society.","أفكار متعددة،":"Many Ideas,","ومساحة واحدة للتأثير.":"One Space for Impact.","تتنوع أدواتنا، لكن هدفنا واحد: محتوى أقرب إلى الناس، وحوار أوسع، ومعرفة قابلة للمشاركة.":"Our tools may differ, but our goal is one: content closer to people, broader dialogue and knowledge worth sharing.","الإنتاج الإعلامي":"Media Production","إنتاج مواد مرئية ورقمية وقصص إعلامية تقدّم الموضوعات بأسلوب معاصر ومسؤول.":"We produce visual and digital materials and media stories that explore topics in a contemporary, responsible way.","الحوارات والبودكاست":"Talks & Podcasts","لقاءات وحوارات مع أصحاب التجارب والخبرات لطرح الأسئلة وتبادل الرؤى.":"Conversations with people who bring experience and expertise, creating room for questions and shared perspectives.","التدريب وورش العمل":"Training & Workshops","مساحات للتعلّم وتطوير المهارات الإعلامية والمعرفية والإبداعية.":"Learning spaces that develop media, knowledge and creative skills.","المؤتمرات والمنتديات":"Conferences & Forums","لقاءات تجمع الشباب والخبراء والمؤسسات حول قضايا المجتمع والمستقبل.":"Gatherings that bring young people, experts and institutions together to discuss society and the future.","المحتوى المعرفي":"Knowledge Content","مقالات ومواد مبسطة تساعد على فهم القضايا وتوسيع مساحة النقاش.":"Articles and accessible resources that help explain issues and broaden discussion.","الشراكات والتعاون":"Partnerships & Collaboration","تعاون مع المؤسسات والمبادرات والأفراد لإطلاق أفكار ومشاريع مشتركة.":"We work with organizations, initiatives and individuals to bring shared ideas and projects to life.","صوتٌ للحوار.":"A Voice for Dialogue.","مساحةٌ للتنوع.":"A Space for Diversity.","موجةٌ ضد الكراهية.":"MAWJA Against Hate.","نؤمن أن الاختلاف مصدر غنى لا سبب للانقسام. نعمل على تعزيز التفاهم، واحترام التنوع، ومواجهة خطاب الكراهية من خلال محتوى مسؤول ومساحات آمنة للحوار والتعبير.":"We believe differences enrich us rather than divide us. Through responsible content and safe spaces for dialogue and expression, we work to build understanding, respect diversity and challenge hate speech.","المحتوى الذي":"Content That","يفتح حواراً.":"Opens Dialogue.","من الحكاية إلى الفكرة، ومن التجربة إلى المعرفة؛ نعمل على تقديم محتوى يستحق وقتك ويحفّز أسئلتك.":"From stories to ideas, and from experience to knowledge, we create content that deserves your time and sparks curiosity.","حوارات موجة":"MAWJA Talks","كل فكرة إلها حكاية، وكل حكاية تستحق حواراً. مساحة لحوارات مفتوحة وأفكار مختلفة وأصوات تستحق أن تُسمع.":"Every idea has a story, and every story deserves a conversation. A space for open dialogue, diverse ideas and voices worth hearing.","قريباً · COMING SOON":"COMING SOON","ما وراء الفكرة":"Beyond the Idea","شروحات وتجارب من قلب تدريبات موجة؛ تعرّف على الأفكار والتطبيقات من أصحاب التجربة.":"Explanations and first-hand experiences from MAWJA training sessions. Explore ideas and practical insights through the people who experienced them.","استكشف الفيديوهات ↗":"Explore Videos ↗","مسارات":"PATHS","نعمل على إعداد مساحة تقترب من التجارب الإنسانية والخيارات والتحديات التي ترسم مساراتنا.":"We are developing a space exploring human experiences, choices and challenges that shape our paths.","حين تلتقي الأفكار،":"When Ideas Meet,","تبدأ المساحات الجديدة.":"New Spaces Begin.","نؤمن بقيمة اللقاء المباشر في بناء الثقة وتبادل الخبرات وتحويل النقاش إلى تعاون.":"We believe in the power of meeting in person to build trust, exchange experience and turn discussion into collaboration.","مساحات تجمع الناس والأفكار":"Spaces That Bring People and Ideas Together","منتديات شبابية، جلسات حوارية، ورش عمل وفعاليات تفاعلية تتيح للمشاركين تبادل المعرفة ومناقشة القضايا وبناء فرص للتعاون.":"Youth forums, dialogue sessions, workshops and interactive events where participants exchange knowledge, discuss issues and build opportunities to collaborate.","تعاون معنا":"Work With Us","نتعلّم معاً،":"Learning Together,","ونصنع أثراً يتواصل.":"Creating Lasting Impact.","من كل تجربة نتعلّم شيئاً جديداً؛ وهذه محطة أخرى في رحلة فريق موجة نحو مشاركة شبابية أوسع وتفاعل رقمي إيجابي.":"Every experience teaches us something new. This is another step in MAWJA's journey towards broader youth participation and positive digital engagement.","تدريب فريق موجة":"MAWJA Team Training","الجلسة الثانية والأخيرة":"The Second and Final Session","نتعلّم، نتطوّر، ونمضي معاً":"Learning, Growing and Moving Forward Together","شكّلت الجلسة التدريبية الثانية والأخيرة لفريق منصة موجة محطة مهمة لتعزيز فهم الفريق ومهاراته العملية، وتقييم التقدّم في استخدام المنصة بما يدعم مشاركة الشباب والتفاعل الرقمي الإيجابي.":"The second and final training session was an important milestone for the MAWJA team. It strengthened the team's understanding and practical skills, and reviewed progress in using the platform to support youth participation and positive digital engagement.","كانت مساحة للتعلّم والتعاون ومراجعة ما تحقق، وتجديد الالتزام برؤية موجة ورسالتها. وشهدت الجلسة حضور ممثلين عن":"The session created space for learning, collaboration and reflection on progress, while renewing the team's commitment to MAWJA's vision and mission. Representatives of","، كما جرى توزيع شهادات المشاركة على أعضاء الفريق.":", and participation certificates were presented to team members.","موجة إحدى مخرجات مشروع":"MAWJA is one of the outcomes of the project","الذي تنفّذه":"implemented by","استكشف التدريب":"Explore the Training","صُنّاع السلام":"Digital Peace","الرقمي.":"Makers.","من مساحة الحوار إلى الفضاء الرقمي؛ تدريب شبابي يطوّر مهارات بناء السلام والتواصل المسؤول.":"From dialogue spaces to the digital world: youth training that develops peacebuilding and responsible communication skills.","تدريب شبابي":"Youth Training","23 أكتوبر 2026":"23 October 2026","صُنّاع السلام الرقمي":"Digital Peacemakers","نظّمت منصة موجة، إحدى مخرجات برنامج Pathways to Peace، تدريباً بعنوان «صُنّاع السلام الرقمي» بمشاركة مجموعة من الشباب المهتمين.":"MAWJA, one of the outcomes of the Pathways to Peace programme, organized a training titled “Digital Peacemakers” with a group of interested young people.","تناول التدريب خمسة محاور أساسية: بناء السلام، والسلامة الرقمية، وإدارة المنصات، وتيسير الحوار، والحساسية تجاه النزاعات.":"The training covered five key themes: peacebuilding, digital safety, platform management, dialogue facilitation and conflict sensitivity.","وأُطلق التدريب بالتعاون مع":"The training was delivered in cooperation with","الذي وفّر المساحة المناسبة لتنفيذه.":"which provided the venue for the training.","نُفّذ هذا النشاط من قبل":"This activity was implemented by","منظمة ملهمون":"MULHIMUN Organization","ضمن برنامج":"under the programme","وبالشراكة مع":"in partnership with","وبتمويل من":"with funding from","الاتحاد الأوروبي":"the European Union","من لحظات التدريب · ":"Training Moments · ","كل موجة تبدأ":"Every Wave Begins","بفكرة. ما فكرتك؟":"With an Idea. What's Yours?","لديك فكرة لمحتوى، أو ترغب بالتعاون، أو ترى فرصة لشراكة؟ يسعدنا أن نسمع منك ونفتح باباً لحوار جديد.":"Have a content idea, want to collaborate, or see an opportunity for partnership? We'd love to hear from you and start a new conversation.","تواصل مع فريق موجة":"Contact the MAWJA Team","راسلنا عبر البريد الإلكتروني":"Email Us","منصة إعلامية شبابية للحوار والمعرفة والتنمية وصناعة التأثير الإيجابي.":"A youth media platform for dialogue, knowledge, development and positive impact.","التواصل والشراكات":"Contact & Partnerships","البريد الإلكتروني":"Email","آخر تحديث:":"Last updated:","12 ديسمبر 2026":"12 December 2026"};
+ function getLang(){try{return localStorage.getItem('mawja-language')||'ar'}catch(e){return 'ar'}}
+ function applyLanguage(lang){
+  const en=lang==='en';document.documentElement.lang=lang;document.documentElement.dir=en?'ltr':'rtl';
+  document.body.classList.toggle('english-version',en);
+  document.body.style.fontFamily=en?'"DM Sans",sans-serif':'';
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{const key=node.nodeValue.trim();if(translations[key]){if(!node.dataset.originalText)node.dataset.originalText=node.nodeValue;node.nodeValue=en?node.nodeValue.replace(key,translations[key]):node.dataset.originalText;}});
+  document.querySelectorAll('[data-mawja-language]').forEach(btn=>btn.textContent=en?'العربية':'EN');
+  document.querySelectorAll('[data-mulhimun-home]').forEach(a=>{a.textContent=en?'MULHIMUN':'ملهمون';a.href='../index.html?lang='+lang});
+  const titleMap=translations[document.title];if(titleMap)document.title=en?titleMap:document.title;
+ }
+ document.addEventListener('DOMContentLoaded',function(){
+  const params=new URLSearchParams(location.search);const requested=params.get('lang');
+  if(requested==='en'||requested==='ar'){try{localStorage.setItem('mawja-language',requested)}catch(e){}}
+  document.querySelectorAll('[data-mawja-language]').forEach(btn=>btn.addEventListener('click',function(){const next=getLang()==='en'?'ar':'en';try{localStorage.setItem('mawja-language',next)}catch(e){};applyLanguage(next)}));
+  applyLanguage(getLang());
+ });
 })();
 </script>
 </body>
