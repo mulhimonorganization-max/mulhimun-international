@@ -27,6 +27,14 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+<style>
+.mawja-global-controls{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.mawja-global-controls a,.mawja-lang-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(75,0,145,.24);border-radius:999px;background:rgba(255,255,255,.86);color:#4B0091;font:700 11px "DM Sans",sans-serif;white-space:nowrap;text-decoration:none}
+.mawja-lang-btn{cursor:pointer}
+body.english-version{font-family:"DM Sans",sans-serif!important}
+body.english-version [dir="rtl"]{direction:ltr}
+@media(max-width:700px){.mawja-global-controls{gap:6px}.mawja-global-controls a,.mawja-lang-btn{min-height:34px;padding:7px 10px;font-size:10px}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="index.html"><span class="brand-mark">م</span><span>موجة<small>MAWJA · MEDIA FOR CHANGE</small></span></a><div class="mawja-global-controls"><a href="../index.html?lang=ar" data-mulhimun-home>ملهمون</a><button class="mawja-lang-btn" type="button" data-mawja-language>EN</button><a class="back" href="index.html#content">العودة إلى الرئيسية ↗</a></div></div></header>
