@@ -485,7 +485,7 @@ document.getElementById('navLinks').classList.remove('open');
 });
 
 /* LANGUAGE */
-let currentLanguage='ar';
+let currentLanguage=new URLSearchParams(location.search).get('lang')==='en'?'en':'ar';
 function toggleLanguage(){
 currentLanguage=currentLanguage==='ar'?'en':'ar';
 const isEnglish=currentLanguage==='en';
@@ -498,6 +498,12 @@ element.innerHTML=isEnglish?element.dataset.en:element.dataset.ar;
 });
 
 document.getElementById('langBtn').textContent=isEnglish?'AR':'EN';
+ try{localStorage.setItem('mawja-language',currentLanguage)}catch(e){}
+ const gt='/ar/'+currentLanguage;
+ document.cookie='googtrans='+gt+';path=/';
+ document.cookie='googtrans='+gt+';path=/;domain='+location.hostname;
+ document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
+
 
 document.getElementById('heroTitle').innerHTML=isEnglish
 ?'We believe in people,<br>creating <span>impact for tomorrow.</span>'
@@ -514,7 +520,11 @@ document.getElementById('aboutTitle').innerHTML=isEnglish
 document.getElementById('aboutDesc').textContent=isEnglish
 ?'Mulhimun is a humanitarian and development organization working towards positive and sustainable change through humanitarian initiatives, youth empowerment, community participation and partnerships.'
 :'ملهمون منظمة إنسانية وتنموية تسعى إلى إحداث تغيير إيجابي ومستدام. نعمل على دعم المبادرات الإنسانية، وتمكين الشباب، وتعزيز المشاركة المجتمعية، وبناء الشراكات التي تساهم في تطوير المجتمعات.';
+
+ document.querySelectorAll('a[href="mowjah/index.html"]').forEach(link=>link.href='mowjah/index.html?lang='+currentLanguage);
 }
+
+if(currentLanguage==='en') toggleLanguage();
 
 /* SCROLL REVEAL */
 const observer=new IntersectionObserver((entries)=>{
