@@ -781,6 +781,62 @@ footer .container{display:flex!important;justify-content:space-between!important
  footer .container span{display:block!important;margin:5px 0!important}
 }
 
+
+/* Readability correction: force dark canvas and accessible text contrast */
+html#pageRoot,html#pageRoot body,html#pageRoot body>main,
+html#pageRoot body main,html#pageRoot body main>.container,
+html#pageRoot body main .grid,html#pageRoot body main .article,
+html#pageRoot body main .article-content{
+ background-color:#0b0711!important;
+ background-image:none!important;
+ color:#f8f4fc!important;
+}
+html#pageRoot body main .section-header,
+html#pageRoot body main .article,
+html#pageRoot body main .article-content,
+html#pageRoot body main .article details,
+html#pageRoot body main .article .body-copy{
+ border-color:#ffffff28!important;
+}
+html#pageRoot body main .section-header h2,
+html#pageRoot body main .article h2,
+html#pageRoot body main .article h2.ar,
+html#pageRoot body main .article h2.en{
+ color:#ffffff!important;
+ opacity:1!important;
+ text-shadow:none!important;
+}
+html#pageRoot body main .section-header p,
+html#pageRoot body main .article .lead,
+html#pageRoot body main .article .lead.ar,
+html#pageRoot body main .article .lead.en,
+html#pageRoot body main .article .body-copy p{
+ color:#e5dced!important;
+ opacity:1!important;
+}
+html#pageRoot body main .article .meta,
+html#pageRoot body main .article .subtitle,
+html#pageRoot body main .section-kicker{
+ color:#c6a5f5!important;
+ opacity:1!important;
+}
+html#pageRoot body main .article summary,
+html#pageRoot body main .article summary span{
+ color:#d8baff!important;
+ opacity:1!important;
+}
+html#pageRoot body main .article .body-copy h3{
+ color:#ffffff!important;
+}
+html#pageRoot body main .article .refs{
+ background:#170d23!important;
+ color:#f0e8f6!important;
+}
+html#pageRoot body main .article .refs a{
+ color:#d8baff!important;
+}
+html#pageRoot body main .article[hidden]{display:none!important}
+
 </style></head>
 <body>
 <header class="mw-header"><div class="container mw-nav">
