@@ -837,6 +837,111 @@ html#pageRoot body main .article .refs a{
 }
 html#pageRoot body main .article[hidden]{display:none!important}
 
+
+/* MAWJA article reader — focused, distraction-free reading view */
+body.reading{overflow:hidden!important}
+.article.reader-active{
+ position:fixed!important;top:70px!important;right:0!important;bottom:0!important;left:0!important;
+ z-index:900!important;width:100%!important;max-width:none!important;margin:0!important;
+ padding:0 0 56px!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ display:block!important;border:0!important;border-radius:0!important;
+ background:#0b0711!important;box-shadow:none!important;transform:none!important;
+}
+.article.reader-active .reader-progress{
+ position:sticky!important;top:0!important;z-index:5!important;height:3px!important;
+ width:100%!important;background:#ffffff20!important;margin:0!important;padding:0!important;border:0!important
+}
+.article.reader-active .reader-progress-fill{
+ display:block!important;width:0;height:100%;background:#c6a5f5!important;transition:width .08s linear
+}
+.article.reader-active .art-head{display:none!important}
+.article.reader-active .article-content{
+ display:block!important;width:min(100%,800px)!important;max-width:800px!important;
+ min-height:0!important;margin:0 auto!important;padding:36px 30px 22px!important;
+ background:transparent!important
+}
+.article.reader-active .article-content .meta{
+ display:flex!important;flex-wrap:wrap!important;gap:7px 15px!important;
+ margin:0 0 15px!important;color:#c6a5f5!important;font-size:12px!important
+}
+.article.reader-active .article-content h2,
+.article.reader-active .article-content h2.ar,
+.article.reader-active .article-content h2.en{
+ color:#fff!important;font-size:clamp(27px,4vw,38px)!important;
+ line-height:1.55!important;margin:0 0 12px!important;opacity:1!important
+}
+.article.reader-active .article-content .subtitle{
+ color:#c6a5f5!important;font-size:13px!important;margin:8px 0 14px!important
+}
+.article.reader-active .article-content .lead,
+.article.reader-active .article-content .lead.ar,
+.article.reader-active .article-content .lead.en{
+ color:#e5dced!important;font-size:16px!important;line-height:2.1!important;opacity:1!important
+}
+.article.reader-active details{
+ display:block!important;width:min(100%,800px)!important;max-width:800px!important;
+ margin:0 auto!important;padding:0 30px!important;border:0!important;background:transparent!important
+}
+.article.reader-active details summary{
+ position:sticky!important;top:3px!important;z-index:4!important;
+ display:flex!important;align-items:center!important;gap:9px!important;
+ width:100%!important;margin:0!important;padding:14px 0!important;
+ border-top:1px solid #ffffff25!important;border-bottom:1px solid #ffffff25!important;
+ background:#0b0711!important;color:#d8baff!important;font-size:13px!important;
+ cursor:pointer!important;list-style:none!important
+}
+.article.reader-active details summary .reader-return{display:inline!important}
+.article.reader-active details summary .ar:not(.reader-return),
+.article.reader-active details summary .en:not(.reader-return),
+.article.reader-active details summary span:last-child{display:none!important}
+.article.reader-active .body-copy,
+.article.reader-active .body-copy.ar,
+.article.reader-active .body-copy.en{
+ display:block!important;max-width:740px!important;margin:0 auto!important;
+ padding:28px 0 48px!important;background:transparent!important;color:#e9e1ef!important
+}
+.article.reader-active .body-copy p,
+.article.reader-active .body-copy.en p{
+ color:#e9e1ef!important;font-size:17px!important;line-height:2.15!important;
+ margin:0 0 22px!important;opacity:1!important
+}
+.article.reader-active .body-copy h3{
+ color:#fff!important;font-size:21px!important;line-height:1.7!important;
+ margin:34px 0 14px!important;padding-top:13px!important;border-top:1px solid #ffffff25!important
+}
+.article.reader-active .body-copy .byline{
+ color:#c8b8d6!important;font-size:13px!important;line-height:2!important;
+ margin:30px 0 18px!important;padding:16px 0!important;border-top:1px solid #ffffff25!important
+}
+.article.reader-active .body-copy .refs{
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ padding:20px!important;border:1px solid #ffffff28!important;border-radius:12px!important;
+ background:#170d23!important;color:#eee6f4!important;line-height:1.8!important
+}
+.article.reader-active .body-copy .refs a{color:#d8baff!important;overflow-wrap:anywhere!important}
+.article.reader-active .body-copy .refs small{color:#c8b8d6!important}
+@media(max-width:700px){
+ .article.reader-active{top:62px!important;padding-bottom:35px!important}
+ .article.reader-active .article-content{padding:27px 22px 17px!important}
+ .article.reader-active .article-content h2,
+ .article.reader-active .article-content h2.ar,
+ .article.reader-active .article-content h2.en{font-size:25px!important;line-height:1.6!important}
+ .article.reader-active .article-content .lead,
+ .article.reader-active .article-content .lead.ar,
+ .article.reader-active .article-content .lead.en{font-size:15px!important;line-height:2!important}
+ .article.reader-active details{padding:0 22px!important}
+ .article.reader-active details summary{font-size:12px!important;padding:13px 0!important}
+ .article.reader-active .body-copy,
+ .article.reader-active .body-copy.ar,
+ .article.reader-active .body-copy.en{padding:22px 0 38px!important}
+ .article.reader-active .body-copy p,
+ .article.reader-active .body-copy.en p{font-size:16px!important;line-height:2.1!important;margin-bottom:19px!important}
+ .article.reader-active .body-copy h3{font-size:19px!important}
+}
+@media(min-width:701px){
+ .article.reader-active .article-content{padding-top:48px!important}
+}
+
 </style></head>
 <body>
 <header class="mw-header"><div class="container mw-nav">
@@ -892,5 +997,37 @@ const menuButton=document.getElementById("mwMenu"),navLinks=document.getElementB
 menuButton?.addEventListener("click",()=>navLinks.classList.toggle("open"));
 navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
 const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".article")];
+
 filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));cards.forEach(card=>card.hidden=btn.dataset.filter!=="all"&&card.dataset.category!==btn.dataset.filter);}));
+/* Open each essay in a dedicated reading layer; the article text itself remains unchanged. */
+cards.forEach(card=>{
+ const details=card.querySelector("details");
+ const summary=details?.querySelector("summary");
+ if(!details||!summary)return;
+ const returnAr=document.createElement("span");returnAr.className="reader-return ar";returnAr.textContent="العودة إلى المقالات";
+ const returnEn=document.createElement("span");returnEn.className="reader-return en";returnEn.textContent="Back to articles";
+ summary.prepend(returnEn);summary.prepend(returnAr);
+ const progress=document.createElement("div");progress.className="reader-progress";
+ const fill=document.createElement("span");fill.className="reader-progress-fill";progress.append(fill);card.prepend(progress);
+ details.addEventListener("toggle",()=>{
+  if(details.open){
+   card.classList.add("reader-active");document.body.classList.add("reading");
+   card.scrollTop=0;fill.style.width="0%";
+  }else{
+   card.classList.remove("reader-active");document.body.classList.remove("reading");
+   fill.style.width="0%";
+  }
+ });
+ card.addEventListener("scroll",()=>{
+  if(!card.classList.contains("reader-active"))return;
+  const max=card.scrollHeight-card.clientHeight;
+  fill.style.width=(max>0?Math.min(100,card.scrollTop/max*100):0)+"%";
+ },{passive:true});
+});
+document.addEventListener("keydown",event=>{
+ if(event.key!=="Escape")return;
+ const active=document.querySelector(".article.reader-active");
+ if(active){const details=active.querySelector("details");if(details)details.open=false;}
+});
+
 </script></body></html>
