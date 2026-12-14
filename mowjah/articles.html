@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" id="pageRoot">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07133d">
+<meta name="theme-color" content="#4B0091">
 <meta name="description" content="MAWJA Journal — bilingual essays on development, peacebuilding, education, hate speech and volunteerism.">
 <title>مقالات موجة | MAWJA Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -495,46 +495,188 @@ footer .container:before{content:"MAWJA.";font:900 22px var(--en);letter-spacing
  .article:not(:first-child) .article-content{min-height:0!important;padding:16px!important}
 }
 
+
+/* MAWJA editorial implementation — scoped to this journal page only */
+:root{--mw-v:#4B0091;--mw-d:#1F003D;--mw-y:#F2E500;--mw-white:#fff;--mw-paper:#fbfaff;--mw-line:#e7dff0}
+html{scroll-padding-top:85px}
+body{background:var(--mw-paper)!important;color:var(--mw-d)!important}
+.container{width:min(1320px,calc(100% - 64px))!important}
+.mw-header{position:sticky;top:0;z-index:30;background:#fff!important;color:var(--mw-d)!important;border-bottom:1px solid var(--mw-line)!important;padding:0!important;box-shadow:0 3px 18px #1f003d08}
+.mw-nav{min-height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px}
+.mw-brand{justify-self:end;text-decoration:none;display:flex;align-items:center;gap:9px;position:relative;color:var(--mw-d)}
+.mw-brand-en{font:900 24px/1 var(--en);letter-spacing:-1.3px}
+.mw-brand-ar{font:700 12px var(--ar);border-right:1px solid #d9cde5;padding-right:9px}
+.mw-brand i{width:27px;height:13px;border-radius:100% 0 100% 0;background:var(--mw-v);display:block;transform:skewX(-25deg) rotate(-12deg)}
+.mw-nav-links{display:flex;align-items:center;gap:clamp(18px,3vw,42px)}
+.mw-nav-links a{font:700 11px var(--ar);text-decoration:none;color:#30203d;white-space:nowrap;padding:27px 0;border-bottom:3px solid transparent}
+.mw-nav-links a:hover,.mw-nav-links a[href="#stories"]{color:var(--mw-v);border-color:var(--mw-v)}
+.mw-nav-actions{justify-self:start;display:flex;align-items:center;gap:12px}
+.mw-back{font:700 9px var(--ar);color:#655274;text-decoration:none;white-space:nowrap}
+.mw-header .lang{background:#fff!important;color:var(--mw-d)!important;border:1px solid #d9cde5!important;border-radius:2px!important;padding:9px 12px!important;font:700 10px var(--en)!important}
+.mw-menu{display:none;background:transparent;border:0;color:var(--mw-v);font-size:22px;padding:5px}
+.mw-hero{background:#fff;color:var(--mw-d);padding:0}
+.mw-hero-main{display:grid;grid-template-columns:1.08fr .92fr;min-height:390px;border-bottom:1px solid var(--mw-line)}
+.mw-hero-visual{grid-column:1;grid-row:1;position:relative;overflow:hidden;min-height:390px;background-color:#17101d;background-image:url('assets/mawja-editorial-sprite.webp');background-size:500% 100%;background-position:25% center}
+.mw-hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f003d00 55%,#1f003d44),linear-gradient(0deg,#1f003d66,transparent 40%)}
+.mw-hero-visual:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;background:var(--mw-y);mix-blend-mode:multiply;opacity:.92;left:-90px;top:-90px}
+.mw-visual-label,.mw-visual-index{position:absolute;z-index:2;color:#fff;font:800 9px var(--en);letter-spacing:2px}
+.mw-visual-label{left:24px;bottom:22px}
+.mw-visual-index{right:22px;top:20px;border:1px solid #fff9;padding:8px 10px}
+.mw-hero-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:36px clamp(25px,4vw,62px);direction:rtl}
+.mw-eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--mw-v);font:800 9px var(--en);letter-spacing:2px}
+.mw-eyebrow .ar{font:700 11px var(--ar);letter-spacing:0}
+.mw-eyebrow i{width:25px;height:3px;background:var(--mw-y);display:inline-block}
+.mw-eyebrow small{font:700 8px var(--en);letter-spacing:1.4px;color:#8a7897}
+.mw-hero-copy h1{font:900 clamp(42px,5.4vw,74px)/1.08 var(--ar);letter-spacing:-2px;color:var(--mw-d);margin:22px 0 12px}
+.mw-hero-copy h1 .en{font:900 clamp(42px,5.4vw,72px)/.98 var(--en);letter-spacing:-3px}
+.mw-hero-copy h1 em{font-style:normal;color:var(--mw-v);position:relative}
+.mw-hero-copy h1 em:after{content:"";position:absolute;height:7px;background:var(--mw-y);left:0;right:0;bottom:-1px;z-index:-1}
+.mw-hero-copy p{font:400 14px/2 var(--ar);color:#74677f;max-width:490px;margin:0 0 17px}
+.mw-hero-copy p.en{font:400 14px/1.8 var(--en)}
+.mw-explore{display:inline-flex;align-items:center;gap:18px;background:var(--mw-v);color:#fff!important;padding:12px 17px;text-decoration:none;font:800 10px var(--ar);transition:background .2s}
+.mw-explore:hover{background:var(--mw-d)}
+.mw-explore b{font:800 18px var(--en);color:var(--mw-y)}
+.mw-issue{display:flex;align-items:center;gap:12px;border-top:1px solid var(--mw-line);width:100%;margin-top:22px;padding-top:12px;color:#8b7b97;font:800 8px var(--en);letter-spacing:2px}
+.mw-issue strong{font:900 29px var(--en);letter-spacing:-2px;color:var(--mw-v)}
+.mw-categories{display:flex;align-items:center;gap:22px;padding:12px 0;border-bottom:1px solid var(--mw-line)}
+.mw-categories>strong{font:800 12px var(--ar);color:var(--mw-v);white-space:nowrap}
+.mw-categories>strong .en{font:800 10px var(--en)}
+.mw-categories .filters{display:flex;flex:1;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;padding:2px 0;direction:rtl}
+.mw-categories .filters::-webkit-scrollbar{display:none}
+.mw-categories .filter{flex:0 0 auto;border:0!important;border-inline-start:1px solid #ded3e8!important;border-radius:0!important;background:transparent!important;color:#45334f!important;padding:9px 15px!important;font:700 10px var(--ar)!important;white-space:nowrap}
+.mw-categories .filter.active,.mw-categories .filter:hover{color:var(--mw-v)!important;background:#f5effb!important}
+.mw-categories .filter.active:after{content:"";display:block;height:2px;background:var(--mw-y);margin-top:5px}
+main#stories{background:var(--mw-paper)!important;padding:30px 0 65px!important}
+.section-header{display:flex;align-items:end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--mw-d)!important;padding-bottom:13px!important;margin-bottom:20px!important}
+.section-kicker{font:800 8px var(--en)!important;letter-spacing:2px!important;color:var(--mw-v)!important}
+.section-header h2{font:800 clamp(23px,3vw,34px) var(--ar)!important;color:var(--mw-d)!important;margin:7px 0 0!important}
+.section-header p{font:400 11px/1.8 var(--ar)!important;color:#82758d!important;margin:0!important}
+.grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:17px!important;align-items:stretch}
+.article{min-width:0!important;background:#fff!important;border:1px solid #eee8f3!important;box-shadow:0 5px 18px #1f003d08!important;display:flex!important;flex-direction:column!important;transition:transform .2s,box-shadow .2s!important}
+.article:hover{transform:translateY(-3px)!important;box-shadow:0 13px 28px #1f003d16!important}
+.article:first-child{grid-column:1/-1!important;direction:ltr!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;gap:0!important;padding:0!important;background:var(--mw-d)!important;border:0!important;box-shadow:none!important;min-height:340px}
+.article:first-child .art-head{grid-column:1!important;grid-row:1/3!important;height:100%!important;min-height:340px!important}
+.article:first-child .article-content{grid-column:2!important;grid-row:1!important;direction:rtl!important;background:var(--mw-d)!important;color:#fff!important;padding:34px 32px 15px!important;justify-content:center}
+.article:first-child .article-content .meta{color:#d8c4e8!important}
+.article:first-child .article-content h2{font:800 clamp(23px,2.8vw,36px)/1.5 var(--ar)!important;color:#fff!important}
+.article:first-child .article-content h2.en{font:800 clamp(24px,2.7vw,34px)/1.2 var(--en)!important}
+.article:first-child .article-content .subtitle{color:var(--mw-y)!important}
+.article:first-child .article-content .lead{font:400 13px/2 var(--ar)!important;color:#e4d9ec!important}
+.article:first-child .article-content .lead.en{font:400 13px/1.8 var(--en)!important}
+.article:first-child details{grid-column:2!important;grid-row:2!important;direction:rtl!important;margin:0 32px 25px!important;border-color:#ffffff40!important;padding-top:13px!important}
+.article:first-child details summary{color:#fff!important}
+.article:first-child .body-copy{background:#fff!important;padding:22px!important}
+.article:not(:first-child){grid-column:span 1!important}
+.article:not(:first-child) .art-head{height:178px!important;min-height:178px!important}
+.article:not(:first-child) .article-content{padding:15px 16px 17px!important;min-height:205px!important}
+.article .art-head{position:relative!important;overflow:hidden!important;background-image:url('assets/mawja-editorial-sprite.webp')!important;background-size:500% 100%!important;background-repeat:no-repeat!important;background-position:0% center!important;padding:0!important;isolation:isolate!important}
+.article .art-abstract{display:none!important}
+.article .art-head:before{content:"";position:absolute;inset:11px!important;border:1px solid #ffffff9c!important;z-index:1!important;pointer-events:none}
+.article .art-head:after{content:"";position:absolute;inset:0!important;background:linear-gradient(0deg,#1f003dc9,transparent 65%)!important;z-index:0!important}
+.article .num{position:absolute!important;top:18px!important;left:18px!important;z-index:2!important;color:#fff!important;font:800 8px var(--en)!important;letter-spacing:1.5px!important}
+.article .theme{position:absolute!important;bottom:18px!important;right:18px!important;z-index:2!important;color:#fff!important;font:700 12px var(--ar)!important;text-shadow:0 1px 8px #1f003d!important}
+#article-01 .art-head{background-position:0% center!important}
+#article-02 .art-head{background-position:25% center!important}
+#article-03 .art-head{background-position:50% center!important}
+#article-04 .art-head{background-position:75% center!important}
+#article-05 .art-head{background-position:100% center!important}
+.article-content{direction:rtl!important;background:#fff!important}
+.article .meta{color:#7d6790!important;font:700 9px var(--ar)!important}
+.article h2{font:800 18px/1.55 var(--ar)!important;color:var(--mw-d)!important}
+.article h2.en{font:800 19px/1.25 var(--en)!important;letter-spacing:-.3px!important}
+.article .subtitle{font:700 9px/1.5 var(--en)!important;color:var(--mw-v)!important}
+.article .lead{font:400 11px/1.9 var(--ar)!important;color:#786c82!important}
+.article .lead.en{font:400 12px/1.7 var(--en)!important}
+.article details{margin-top:auto!important;border-color:#e9e1f0!important;padding-top:11px!important}
+.article details summary{color:var(--mw-v)!important;font:800 10px var(--ar)!important}
+.article .body-copy p{font:400 14px/2 var(--ar)!important;color:#51465f!important}
+.article .body-copy.en p{font:400 14px/1.85 var(--en)!important}
+.article .body-copy h3{color:var(--mw-v)!important;border-color:var(--mw-y)!important}
+.article .refs{background:#f8f4fb!important;border-color:var(--mw-v)!important}
+.article .refs a{color:var(--mw-v)!important}
+.article .byline{color:#806c96!important}
+footer{background:var(--mw-d)!important;color:#fff!important;border-top:4px solid var(--mw-v)!important;padding:24px 0!important}
+footer .container{align-items:center}
+footer .container:before{content:"MAWJA";font:900 22px var(--en);letter-spacing:2px;color:var(--mw-y)}
+@media(max-width:1000px){
+ .mw-nav{grid-template-columns:auto 1fr auto;gap:12px}
+ .mw-nav-links{gap:17px}
+ .mw-nav-links a{font-size:10px}
+ .mw-back{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .article:first-child{grid-template-columns:1fr 1fr!important}
+}
+@media(max-width:700px){
+ .container{width:calc(100% - 30px)!important}
+ .mw-nav{min-height:62px;grid-template-columns:1fr auto}
+ .mw-brand{grid-column:2;grid-row:1}
+ .mw-nav-actions{grid-column:1;grid-row:1}
+ .mw-nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:#fff;border-bottom:1px solid var(--mw-line);padding:8px 18px 15px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 20px #1f003d14}
+ .mw-nav-links.open{display:flex}
+ .mw-nav-links a{padding:12px 4px;border-bottom:1px solid #eee5f3}
+ .mw-menu{display:block}
+ .mw-hero-main{grid-template-columns:1fr;min-height:0}
+ .mw-hero-visual{grid-column:1;grid-row:1;min-height:245px}
+ .mw-hero-copy{grid-column:1;grid-row:2;padding:23px 4px 20px}
+ .mw-hero-copy h1{font-size:45px;margin:14px 0 9px}
+ .mw-hero-copy h1 .en{font-size:45px}
+ .mw-hero-copy p{font-size:12px;line-height:1.9}
+ .mw-issue{margin-top:15px}
+ .mw-categories{display:block;padding:10px 0}
+ .mw-categories>strong{display:block;margin-bottom:5px}
+ .mw-categories .filters{gap:0}
+ .mw-categories .filter{padding:8px 11px!important;font-size:9px!important}
+ main#stories{padding:22px 0 45px!important}
+ .section-header{display:block!important}
+ .section-header p{margin-top:7px!important}
+ .grid{grid-template-columns:1fr!important;gap:14px!important}
+ .article:first-child{display:flex!important;flex-direction:column!important}
+ .article:first-child .art-head{height:235px!important;min-height:235px!important}
+ .article:first-child .article-content{padding:20px 18px 12px!important}
+ .article:first-child details{margin:0 18px 18px!important}
+ .article:not(:first-child) .art-head{height:210px!important;min-height:210px!important}
+ .article:not(:first-child) .article-content{min-height:0!important;padding:16px!important}
+}
+@media(max-width:380px){
+ .mw-brand-en{font-size:21px}
+ .mw-brand-ar{font-size:11px}
+ .mw-hero-copy h1{font-size:39px}
+ .mw-hero-copy h1 .en{font-size:39px}
+ .mw-hero-visual{min-height:210px}
+ .article:first-child .art-head{height:205px!important;min-height:205px!important}
+}
+
 </style></head>
 <body>
-<header><div class="container nav"><a class="brand" href="index.html">MAW<span>J</span>A.</a><div class="nav-actions"><a class="back" href="index.html"><span class="ar">العودة إلى موجة ↗</span><span class="en">Back to MAWJA ↗</span></a><button class="lang" id="langToggle" type="button">English</button></div></div></header>
-<section class="editorial-hero">
+<header class="mw-header"><div class="container mw-nav">
+ <a class="mw-brand" href="index.html" aria-label="MAWJA موجة"><span class="mw-brand-en">MAWJA</span><span class="mw-brand-ar">موجة</span><i></i></a>
+ <nav class="mw-nav-links" id="mwNavLinks"><a href="index.html"><span class="ar">عن منصة موجة</span><span class="en">MAWJA PLATFORM</span></a><a href="#stories"><span class="ar">المقالات</span><span class="en">ARTICLES</span></a><a href="#categories"><span class="ar">التصنيفات</span><span class="en">CATEGORIES</span></a></nav>
+ <div class="mw-nav-actions"><a class="mw-back" href="index.html"><span class="ar">العودة إلى موجة</span><span class="en">BACK TO MAWJA</span></a><button class="lang" id="langToggle" type="button">English</button><button class="mw-menu" id="mwMenu" type="button" aria-label="Open navigation">☰</button></div>
+</div></header>
+<section class="mw-hero">
  <div class="container">
-  <div class="editorial-topline"><span>MAWJA JOURNAL</span><span>INDEPENDENT IDEAS / ISSUE 01 — 2026</span><span>AR / EN</span></div>
-  <div class="editorial-hero-grid">
-   <div class="editorial-hero-copy">
-    <div class="editorial-kicker"><span class="ar">مجلة موجة الفكرية</span><span class="en">THE CRITICAL JOURNAL</span><i></i><span>RESEARCH · CULTURE · SOCIETY</span></div>
-    <h1><span class="ar">أفكار<br><em>تحرّك</em> الحوار.</span><span class="en">IDEAS<br><em>IN</em> MOTION.</span></h1>
-    <p class="ar">قراءات نقدية وتحليلات تستكشف التنمية والسلام والتعليم والإعلام والمجتمع.</p>
-    <p class="en">Critical perspectives on development, peace, education, media and society.</p>
-    <a class="hero-cta" href="#stories"><span class="ar">اكتشف المقالات</span><span class="en">EXPLORE THE STORIES</span><b>↗</b></a>
-    <div class="hero-issue"><span>01</span><span>THE FIRST ISSUE</span><span>2026</span></div>
-   </div>
-   <div class="editorial-art" aria-label="MAWJA editorial artwork">
-    <div class="art-label">VISUAL CULTURE / IDEAS / 01</div>
-    <div class="art-surface">
-     <div class="art-silhouette"></div><div class="art-orbit"></div>
-     <strong>MAW<br>JA<span>.</span></strong>
-     <div class="art-caption">A JOURNAL FOR<br>IDEAS THAT MATTER</div>
-     <div class="art-stamp">01<br>2026</div>
-    </div>
-    <div class="art-bottom"><span>THE WORLD IS MADE OF STORIES</span><span>↗</span></div>
+  <div class="mw-hero-main">
+   <div class="mw-hero-visual"><span class="mw-visual-label">MAWJA JOURNAL / ISSUE 01</span><span class="mw-visual-index">01—05</span></div>
+   <div class="mw-hero-copy">
+    <div class="mw-eyebrow"><span class="ar">مجلة موجة الفكرية</span><span class="en">MAWJA JOURNAL</span><i></i><small>INDEPENDENT IDEAS / 2026</small></div>
+    <h1><span class="ar">أفكار <em>تحرّك</em><br>الحوار.</span><span class="en">IDEAS THAT<br><em>MOVE</em> DIALOGUE.</span></h1>
+    <p class="ar">مجلة تحليلية مستقلة تفتح مساحة للنقاش حول التنمية، السلام، التعليم والإعلام من منظور شبابي.</p>
+    <p class="en">An independent journal opening space for critical conversations on development, peace, education and media through a youth perspective.</p>
+    <a class="mw-explore" href="#stories"><span class="ar">استكشف المقالات</span><span class="en">EXPLORE THE STORIES</span><b>↗</b></a>
+    <div class="mw-issue"><strong>01</strong><span>THE FIRST ISSUE</span><span>2026</span></div>
    </div>
   </div>
-  <div class="editorial-topics">
-   <span class="topics-label"><span class="ar">تصفّح حسب الموضوع</span><span class="en">EXPLORE BY FIELD</span></span>
-   <div class="filters" aria-label="Article categories">
-    <button class="filter active" data-filter="all"><span class="ar">كل المقالات</span><span class="en">ALL</span></button>
-    <button class="filter" data-filter="development"><span class="ar">التنمية</span><span class="en">DEVELOPMENT</span></button>
-    <button class="filter" data-filter="peace"><span class="ar">بناء السلام</span><span class="en">PEACEBUILDING</span></button>
-    <button class="filter" data-filter="education"><span class="ar">التعليم والحوار</span><span class="en">EDUCATION</span></button>
-    <button class="filter" data-filter="hate"><span class="ar">خطاب الكراهية</span><span class="en">HATE SPEECH</span></button>
-    <button class="filter" data-filter="volunteer"><span class="ar">التطوع</span><span class="en">VOLUNTEERISM</span></button>
-   </div>
-  </div>
+  <div class="mw-categories" id="categories"><strong><span class="ar">التصنيفات</span><span class="en">CATEGORIES</span></strong><div class="filters" aria-label="Article categories">
+   <button class="filter active" data-filter="all"><span class="ar">كل المقالات</span><span class="en">ALL</span></button>
+   <button class="filter" data-filter="development"><span class="ar">التنمية</span><span class="en">DEVELOPMENT</span></button>
+   <button class="filter" data-filter="peace"><span class="ar">بناء السلام</span><span class="en">PEACEBUILDING</span></button>
+   <button class="filter" data-filter="education"><span class="ar">التعليم والحوار</span><span class="en">EDUCATION</span></button>
+   <button class="filter" data-filter="hate"><span class="ar">الإعلام والمجتمع</span><span class="en">MEDIA & SOCIETY</span></button>
+   <button class="filter" data-filter="volunteer"><span class="ar">العمل التطوعي</span><span class="en">VOLUNTEERISM</span></button>
+  </div></div>
  </div>
 </section>
-<main><div class="container"><div class="section-header"><div><span class="section-kicker">THE JOURNAL · ISSUE 01</span><h2><span class="ar">مختارات العدد</span><span class="en">Selected stories</span></h2></div><p><span class="ar">قراءات في التنمية والسلام والتعليم والمجتمع.</span><span class="en">Ideas and analysis on development, peace, education and society.</span></p></div><div class="grid">
+<main id="stories"><div class="container"><div class="section-header"><div><span class="section-kicker">THE FIRST ISSUE / 2026</span><h2><span class="ar">من صفحات موجة</span><span class="en">Inside the journal</span></h2></div><p><span class="ar">خمسة مقالات، خمس زوايا لفهم العالم من حولنا.</span><span class="en">Five essays. Five perspectives on the world around us.</span></p></div><div class="grid">
 <article class="article" id="article-01" data-category="development"><div class="art-head art-development"><div class="art-abstract" aria-hidden="true"><span>DEVELOPMENT</span><strong>FREEDOM<br>AS<br>CAPABILITY</strong><i>AMARTYA SEN / 01</i></div><span class="num">01 / DEVELOPMENT</span><span class="theme ar">التنمية بوصفها حرية</span><span class="theme en">Development as Freedom</span></div><div class="article-content"><div class="meta"><span class="ar">التنمية والعدالة</span><span class="en">Development & justice</span><span>Amartya Sen · أمارتيا سن</span></div><h2 class="ar">هل التنمية أكثر من نمو الاقتصاد؟</h2><h2 class="en">Is Development More Than Economic Growth?</h2><p class="subtitle">Development as Freedom · Amartya Sen</p><p class="lead ar">يقترح أمارتيا سن أن نقيس التنمية بما يصبح الناس قادرين على فعله واختياره، لا بحجم الموارد وحده.</p><p class="lead en">Amartya Sen invites us to measure development by what people are genuinely able to do and choose—not by resources alone.</p></div><details><summary><span class="ar">اقرأ المقال والتحليل</span><span class="en">Read the essay</span><span>↗</span></summary><div class="body-copy ar"><p>غالباً ما تُعرض التنمية من خلال مؤشرات مثل الدخل والإنتاج والبنية التحتية. وهذه المؤشرات مهمة، لكنها لا تجيب وحدها عن سؤال أساسي: هل توسعت قدرة الإنسان على عيش الحياة التي يقدرها؟</p><p>في كتابه <em>Development as Freedom</em>، يضع الاقتصادي والفيلسوف أمارتيا سن الحرية في قلب فهم التنمية. فالفقر ليس نقصاً في المال فقط؛ قد يظهر أيضاً في الحرمان من التعليم والرعاية الصحية والمشاركة في القرارات والقدرة على الوصول إلى الفرص.</p><p>وفق هذا المنظور، تصبح التنمية عملية توسيع للقدرات والخيارات الفعلية. فالمدرسة لا تُقاس بعدد صفوفها فحسب، بل بقدرة الطلبة على التعلم والاستمرار. وفرصة العمل لا تعني وجود وظيفة فقط، بل أن تكون متاحة بكرامة وإنصاف.</p><h3>ماذا يعني ذلك للمبادرات المجتمعية؟</h3><p>يعني أن نسأل قبل تصميم أي مشروع: ما الخيارات التي سيضيفها هذا النشاط إلى حياة الناس؟ وهل يشارك المجتمع في تحديد أولوياته؟ وهل يزيل عائقاً حقيقياً أمام التعلم أو المشاركة أو الاستقلال؟</p><p>هذه الأسئلة تنقلنا من عدّ الأنشطة إلى فهم أثرها. وهي لا تقلل من أهمية الأرقام، بل تضعها في سياق إنساني أوسع: الأرقام وسيلة للفهم، وليست بديلاً عن الإنسان.</p><p>بالنسبة إلى موجة، تذكّرنا هذه القراءة بأن المعرفة والحوار والمشاركة ليست إضافات تجميلية للتنمية؛ بل قد تكون جزءاً من القدرات التي تساعد الأفراد على اتخاذ قراراتهم وصناعة مستقبلهم.</p><div class="byline">إعداد: فريق تحرير موجة · قراءة تحليلية مستندة إلى عمل أمارتيا سن، وليست مقالاً من تأليفه.</div><div class="refs"><strong>المراجع والمصادر</strong><a href="https://www.penguinrandomhouse.com/books/163962/development-as-freedom-by-amartya-sen/" target="_blank" rel="noopener">Amartya Sen, Development as Freedom, Vintage, 2000</a><a href="https://india.oup.com/product/development-as-freedom-9780195655261" target="_blank" rel="noopener">Oxford University Press — Book information</a><small>لا تُستخدم صورة شخصية في هذا المقال. الغلاف البصري تصميم تحريري أصلي لمجلة موجة.</small></div></div>
 <div class="body-copy en"><p>Development is often described through indicators such as income, production and infrastructure. These measures matter, but they do not answer a more fundamental question: have people gained the real ability to live lives they have reason to value?</p><p>In <em>Development as Freedom</em>, economist and philosopher Amartya Sen places freedom at the centre of development. Poverty is not only a shortage of money. It can also mean being denied education, healthcare, participation in decisions or access to meaningful opportunities.</p><p>From this perspective, development is a process of expanding people’s capabilities and substantive choices. A school should not be assessed only by the number of classrooms it has, but also by whether learners can access education and continue learning. Employment is not simply the existence of a job; it also concerns dignity, fairness and access.</p><h3>What does this mean for community initiatives?</h3><p>Before designing a project, ask: which real choices will this activity expand? Are community members involved in setting priorities? Does the project remove a barrier to learning, participation or independence?</p><p>These questions move us from counting activities to understanding their effects. They do not dismiss indicators; they place them in a wider human context. Numbers help us understand progress, but they cannot replace people’s lived experiences.</p><p>For MAWJA, this reading is a reminder that knowledge, dialogue and participation are not decorative additions to development. They can be part of the capabilities that help people make decisions and shape their futures.</p><div class="byline">Prepared by the MAWJA Editorial Team. An original editorial reading of Sen’s work, not an article written by Sen.</div><div class="refs"><strong>References</strong><a href="https://www.penguinrandomhouse.com/books/163962/development-as-freedom-by-amartya-sen/" target="_blank" rel="noopener">Amartya Sen, Development as Freedom, Vintage, 2000</a><a href="https://india.oup.com/product/development-as-freedom-9780195655261" target="_blank" rel="noopener">Oxford University Press — Book information</a><small>Cover and article artwork: original editorial design by MAWJA; no third-party portrait used.</small></div></div></details></article>
 
@@ -556,6 +698,9 @@ footer .container:before{content:"MAWJA.";font:900 22px var(--en);letter-spacing
 const root=document.getElementById("pageRoot"),toggle=document.getElementById("langToggle");
 function setLanguage(lang){const english=lang==="en";root.lang=english?"en":"ar";root.dir=english?"ltr":"rtl";document.body.classList.toggle("english",english);toggle.textContent=english?"العربية":"English";document.title=english?"MAWJA Journal":"مقالات موجة | MAWJA Journal";document.querySelectorAll(".filter").forEach(b=>{const ar=b.querySelector(".ar"),en=b.querySelector(".en");if(ar&&en)b.setAttribute("aria-label",english?en.textContent:ar.textContent);});}
 toggle.addEventListener("click",()=>setLanguage(document.body.classList.contains("english")?"ar":"en"));
+const menuButton=document.getElementById("mwMenu"),navLinks=document.getElementById("mwNavLinks");
+menuButton?.addEventListener("click",()=>navLinks.classList.toggle("open"));
+navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
 const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".article")];
 filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));cards.forEach(card=>card.hidden=btn.dataset.filter!=="all"&&card.dataset.category!==btn.dataset.filter);}));
 </script></body></html>
