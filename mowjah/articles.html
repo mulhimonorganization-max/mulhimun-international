@@ -948,6 +948,41 @@ body.english .article.reader-active .body-copy.ar{display:none!important}
 body:not(.english) .article.reader-active .body-copy.ar{display:block!important}
 body.english .article.reader-active .body-copy.en{display:block!important}
 
+
+/* Final bilingual polish: match the official MAWJA identity and balance English layout. */
+.mw-brand,.footer-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.mw-logo-mark{width:40px;height:54px;display:block;flex:0 0 auto}
+.mw-logo-mark svg{display:block;width:100%;height:100%}
+.mw-brand-copy,.footer-brand-copy{display:grid;gap:2px}
+.mw-brand-copy strong,.footer-brand-copy strong{font:700 25px/1.05 var(--ar);color:#fff}
+.mw-brand-copy small,.footer-brand-copy small{font:700 8px var(--en);letter-spacing:1.4px;color:#cdb9e5;white-space:nowrap}
+.mw-journal-footer .container{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.footer-brand-mark{display:block;width:34px;height:48px;flex:0 0 auto}
+.footer-brand-mark svg{display:block;width:100%;height:100%}
+.footer-message{display:flex;flex-direction:column;gap:8px;text-align:end;color:#d9c5f1;font-size:13px}
+.footer-message .en{font:500 12px/1.5 var(--en);letter-spacing:.04em}
+body.english{direction:ltr}
+body.english .mw-nav{direction:ltr}
+body.english .mw-brand{direction:ltr}
+body.english .mw-brand-copy{text-align:left}
+body.english .mw-hero-copy,body.english .mw-eyebrow,body.english .mw-categories,body.english .section-header,body.english .article-content,body.english .body-copy{text-align:left}
+body.english .mw-issue{direction:ltr;justify-content:flex-start}
+body.english .mw-categories .filters{direction:ltr;justify-content:flex-start}
+body.english .article .meta{direction:ltr;justify-content:flex-start}
+body.english .article .subtitle,body.english .article .lead,body.english .article h2{overflow-wrap:anywhere}
+body.english .article details summary{direction:ltr}
+body.english .article .body-copy{direction:ltr}
+body.english .mw-journal-footer .container{direction:ltr}
+body.english .footer-message{text-align:left}
+@media(max-width:700px){
+ .mw-logo-mark{width:32px;height:44px}
+ .mw-brand-copy strong{font-size:22px}
+ .mw-brand-copy small{font-size:6.5px;letter-spacing:.9px}
+ .mw-journal-footer .container{align-items:flex-start;flex-direction:column;gap:16px}
+ .footer-message{text-align:start}
+ body.english .mw-nav{gap:10px}
+ body.english .mw-brand-copy small{letter-spacing:.45px}
+}
 </style></head>
 <body>
 <header class="mw-header"><div class="container mw-nav">
@@ -994,21 +1029,35 @@ body.english .article.reader-active .body-copy.en{display:block!important}
 <div class="body-copy en"><p>Volunteerism is sometimes described as time that individuals give to help others. This is important, but it does not capture everything volunteers can contribute. Volunteers bring local knowledge, relationships and trust, as well as the ability to communicate community priorities to institutions designing programmes and policies.</p><p>The United Nations Volunteers programme’s <em>2022 State of the World’s Volunteerism Report: Building Equal and Inclusive Societies</em> examines relationships between volunteers and public authorities. It shows that volunteers do more than support service delivery: they can help identify issues that matter to their communities, build bridges and contribute to shaping solutions.</p><p>This shift matters. When volunteers are treated as partners rather than simply as unpaid labour, their experience becomes part of decision-making. When marginalised communities are included in volunteering and in decisions, participation can widen and responses can become more closely connected to local needs.</p><h3>What does responsible volunteering look like?</h3><p>It begins with listening to communities, defining roles clearly, providing a safe environment and respecting people’s privacy and dignity. It also means recognising volunteers’ skills and never using unqualified volunteer effort as a substitute for essential professional work.</p><p>Strong volunteerism is not a competition over hours or published photographs. It is a relationship of cooperation in which everyone learns, people help define what they need, and initiatives can create lasting value.</p><div class="byline">Prepared by the MAWJA Editorial Team. An original editorial reading of the United Nations Volunteers report.</div><div class="refs"><strong>References</strong><a href="https://swvr2022.unv.org/" target="_blank" rel="noopener">UNV, 2022 State of the World’s Volunteerism Report: Building Equal and Inclusive Societies</a><a href="https://swvr2022.unv.org/key-messages-and-policy-recommendations/" target="_blank" rel="noopener">UNV — Key Messages and Policy Recommendations</a><a href="https://digitallibrary.un.org/record/4082931" target="_blank" rel="noopener">United Nations Digital Library — report record and language editions</a></div></div></details></article>
 </div>
 </div></main>
-<footer><div class="container"><span>MAWJA · WAVES OF INNOVATION</span><span class="ar">مساحة للحوار، ومنصة للأفكار.</span><span class="en">A space for dialogue. A platform for ideas.</span></div></footer>
+<footer class="mw-journal-footer"><div class="container"><a class="footer-brand" href="index.html" aria-label="موجة - الصفحة الرئيسية"><span class="footer-brand-mark" aria-hidden="true"><svg viewBox="0 0 464 649"><defs><linearGradient id="footerBrandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A55D1"/><stop offset=".55" stop-color="#4B0091"/><stop offset="1" stop-color="#1F003D"/></linearGradient></defs><path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#footerBrandGradient)"/><path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="#fff" opacity=".94"/></svg></span><span class="footer-brand-copy"><strong>موجة</strong><small>MAWJA · WAVES OF INNOVATION</small></span></a><div class="footer-message"><span class="ar">مساحة للحوار، ومنصة للأفكار.</span><span class="en">A space for dialogue. A platform for ideas.</span></div></div></footer>
 <script>
 const root=document.getElementById("pageRoot"),toggle=document.getElementById("langToggle");
-function setLanguage(lang){const english=lang==="en";root.lang=english?"en":"ar";root.dir=english?"ltr":"rtl";document.body.classList.toggle("english",english);toggle.textContent=english?"العربية":"English";document.title=english?"MAWJA Journal":"مقالات موجة | MAWJA Journal";document.querySelectorAll(".filter").forEach(b=>{const ar=b.querySelector(".ar"),en=b.querySelector(".en");if(ar&&en)b.setAttribute("aria-label",english?en.textContent:ar.textContent);});}
+function preferredLanguage(){
+ const requested=new URLSearchParams(location.search).get("lang");
+ if(requested==="en"||requested==="ar")return requested;
+ try{return localStorage.getItem("site-language")||localStorage.getItem("mawja-language")||"ar"}catch(e){return "ar"}
+}
+function setLanguage(lang,persist=true){
+ const english=lang==="en";
+ root.lang=english?"en":"ar";root.dir=english?"ltr":"rtl";
+ document.body.classList.toggle("english",english);
+ toggle.textContent=english?"العربية":"English";
+ document.title=english?"MAWJA Journal | Ideas & Perspectives":"مقالات موجة | MAWJA Journal";
+ const home=document.querySelector(".mw-home-link");
+ if(home)home.href="index.html?lang="+(english?"en":"ar");
+ if(persist){try{localStorage.setItem("site-language",english?"en":"ar");localStorage.setItem("mawja-language",english?"en":"ar")}catch(e){}}
+ document.querySelectorAll(".filter").forEach(b=>{const ar=b.querySelector(".ar"),en=b.querySelector(".en");if(ar&&en)b.setAttribute("aria-label",english?en.textContent:ar.textContent);});
+}
+setLanguage(preferredLanguage(),false);
 toggle.addEventListener("click",()=>setLanguage(document.body.classList.contains("english")?"ar":"en"));
 const menuButton=document.getElementById("mwMenu"),navLinks=document.getElementById("mwNavLinks");
 menuButton?.addEventListener("click",()=>navLinks.classList.toggle("open"));
 navLinks?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>navLinks.classList.remove("open")));
 const filters=[...document.querySelectorAll(".filter")],cards=[...document.querySelectorAll(".article")];
-
 filters.forEach(btn=>btn.addEventListener("click",()=>{filters.forEach(x=>x.classList.toggle("active",x===btn));cards.forEach(card=>card.hidden=btn.dataset.filter!=="all"&&card.dataset.category!==btn.dataset.filter);}));
-/* Open each essay in a dedicated reading layer; the article text itself remains unchanged. */
+/* Open each essay in a dedicated reading layer; Arabic and English versions stay paired. */
 cards.forEach(card=>{
- const details=card.querySelector("details");
- const summary=details?.querySelector("summary");
+ const details=card.querySelector("details"),summary=details?.querySelector("summary");
  if(!details||!summary)return;
  const returnAr=document.createElement("span");returnAr.className="reader-return ar";returnAr.textContent="العودة إلى المقالات";
  const returnEn=document.createElement("span");returnEn.className="reader-return en";returnEn.textContent="Back to articles";
@@ -1016,13 +1065,8 @@ cards.forEach(card=>{
  const progress=document.createElement("div");progress.className="reader-progress";
  const fill=document.createElement("span");fill.className="reader-progress-fill";progress.append(fill);card.prepend(progress);
  details.addEventListener("toggle",()=>{
-  if(details.open){
-   card.classList.add("reader-active");document.body.classList.add("reading");
-   card.scrollTop=0;fill.style.width="0%";
-  }else{
-   card.classList.remove("reader-active");document.body.classList.remove("reading");
-   fill.style.width="0%";
-  }
+  if(details.open){card.classList.add("reader-active");document.body.classList.add("reading");card.scrollTop=0;fill.style.width="0%";}
+  else{card.classList.remove("reader-active");document.body.classList.remove("reading");fill.style.width="0%";}
  });
  card.addEventListener("scroll",()=>{
   if(!card.classList.contains("reader-active"))return;
@@ -1035,5 +1079,4 @@ document.addEventListener("keydown",event=>{
  const active=document.querySelector(".article.reader-active");
  if(active){const details=active.querySelector("details");if(details)details.open=false;}
 });
-
 </script></body></html>
