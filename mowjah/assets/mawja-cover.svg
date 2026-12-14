@@ -2,23 +2,23 @@
 <title id="t">MAWJA Journal — Freedom to Choose</title>
 <desc id="d">Original MAWJA editorial artwork in deep blue, electric blue and acid yellow.</desc>
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#173bff"/><stop offset=".52" stop-color="#07133d"/><stop offset="1" stop-color="#050b25"/></linearGradient>
- <radialGradient id="glow"><stop stop-color="#3158ff" stop-opacity=".8"/><stop offset="1" stop-color="#3158ff" stop-opacity="0"/></radialGradient>
- <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#efff9a"/><stop offset=".48" stop-color="#d9ff35"/><stop offset="1" stop-color="#a9d600"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#315b79"/><stop offset=".52" stop-color="#17243a"/><stop offset="1" stop-color="#101b2d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#526f8c" stop-opacity=".8"/><stop offset="1" stop-color="#526f8c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4d5ad"/><stop offset=".48" stop-color="#c6a45b"/><stop offset="1" stop-color="#b18d45"/></linearGradient>
  <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#fff" opacity=".08"/></pattern>
 </defs>
 <rect width="1400" height="900" fill="url(#bg)"/><ellipse cx="950" cy="240" rx="510" ry="420" fill="url(#glow)"/>
-<g fill="none" stroke="#d9ff35" opacity=".35"><circle cx="770" cy="390" r="330"/><circle cx="770" cy="390" r="255"/><circle cx="770" cy="390" r="405" stroke-dasharray="5 11"/></g>
-<g fill="#d9ff35" font-family="Arial,sans-serif" font-weight="700" letter-spacing="8"><text x="92" y="105" font-size="22">MAWJA JOURNAL  /  RESEARCH &amp; PERSPECTIVES</text><text x="1180" y="165" font-size="18" text-anchor="end">IDEAS</text><text x="1180" y="202" font-size="18" text-anchor="end">IN MOTION</text></g>
+<g fill="none" stroke="#c6a45b" opacity=".35"><circle cx="770" cy="390" r="330"/><circle cx="770" cy="390" r="255"/><circle cx="770" cy="390" r="405" stroke-dasharray="5 11"/></g>
+<g fill="#c6a45b" font-family="Arial,sans-serif" font-weight="700" letter-spacing="8"><text x="92" y="105" font-size="22">MAWJA JOURNAL  /  RESEARCH &amp; PERSPECTIVES</text><text x="1180" y="165" font-size="18" text-anchor="end">IDEAS</text><text x="1180" y="202" font-size="18" text-anchor="end">IN MOTION</text></g>
 <text x="92" y="270" fill="#fff" font-family="Arial,sans-serif" font-size="112" font-weight="800">01</text>
-<text x="100" y="328" fill="#d9ff35" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="7">THE CAPABILITY APPROACH</text>
+<text x="100" y="328" fill="#c6a45b" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="7">THE CAPABILITY APPROACH</text>
 <text x="92" y="465" fill="#fff" font-family="Arial,sans-serif" font-size="100" font-weight="800" letter-spacing="-5">FREEDOM</text>
-<text x="92" y="565" fill="#fff" font-family="Arial,sans-serif" font-size="100" font-weight="800" letter-spacing="-5">TO <tspan fill="#d9ff35">CHOOSE</tspan></text>
-<text x="98" y="620" fill="#e7edff" font-family="Arial,sans-serif" font-size="22" letter-spacing="8">DEVELOPMENT AS FREEDOM</text>
-<path d="M90 670H1310" stroke="#d9ff35" opacity=".65"/>
-<text x="100" y="730" fill="#d9ff35" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">FEATURED THINKER</text>
+<text x="92" y="565" fill="#fff" font-family="Arial,sans-serif" font-size="100" font-weight="800" letter-spacing="-5">TO <tspan fill="#c6a45b">CHOOSE</tspan></text>
+<text x="98" y="620" fill="#f0eee7" font-family="Arial,sans-serif" font-size="22" letter-spacing="8">DEVELOPMENT AS FREEDOM</text>
+<path d="M90 670H1310" stroke="#c6a45b" opacity=".65"/>
+<text x="100" y="730" fill="#c6a45b" font-family="Arial,sans-serif" font-size="18" letter-spacing="5">FEATURED THINKER</text>
 <text x="100" y="790" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="800">AMARTYA SEN</text>
-<text x="102" y="830" fill="#e7edff" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">ECONOMICS &amp; PHILOSOPHY</text>
+<text x="102" y="830" fill="#f0eee7" font-family="Arial,sans-serif" font-size="17" letter-spacing="5">ECONOMICS &amp; PHILOSOPHY</text>
 <path d="M900 900C1010 730 1060 640 1150 570C1230 505 1310 460 1400 430V900Z" fill="url(#wave)" opacity=".98"/>
 <path d="M700 900C880 780 940 690 1060 650C1190 605 1290 620 1400 550" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
 <rect width="1400" height="900" fill="url(#grain)"/>
