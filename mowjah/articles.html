@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" id="pageRoot">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1F003D">
+<meta name="theme-color" content="#07133d">
 <meta name="description" content="MAWJA Journal — bilingual essays on development, peacebuilding, education, hate speech and volunteerism.">
 <title>مقالات موجة | MAWJA Journal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,20 @@ footer{background:#10091a;color:#d9c5f1;padding:22px 0;font:600 10px var(--en);l
 #article-05 .art-head .art-abstract:after{width:150px;height:150px;right:20px;top:35px;border:1px dashed #fff}
 @media(max-width:800px){.art-head,.article:first-child .art-head{height:245px!important;min-height:245px!important}.art-head .art-abstract{padding:27px 25px!important}.art-head .art-abstract strong{font-size:clamp(26px,8vw,38px)!important}.art-head .theme{font-size:15px!important;bottom:17px!important;right:20px!important}}
 @media(max-width:520px){.art-head,.article:first-child .art-head{height:225px!important;min-height:225px!important}.art-head .art-abstract{padding:24px 22px!important}.art-head .num{top:20px!important;left:20px!important}}
+
+
+/* Direction lock for Latin wordmarks inside the Arabic RTL layout */
+.brand,.masthead,.masthead-sub,.series-kicker,.feature-top,.feature-link,.cover-foot,.filter-title{direction:ltr;unicode-bidi:isolate}
+.brand{flex-direction:row!important;justify-content:flex-start;text-align:left;white-space:nowrap}
+.brand span{display:inline;color:#d9ff35!important}
+.masthead{text-align:left;white-space:nowrap}
+.journal-cover{background:#07133d!important}
+.journal-cover:before{background:radial-gradient(ellipse at 78% 10%,#173bff55,transparent 38%),linear-gradient(115deg,transparent 48%,#ffffff08 48.1%,transparent 70%)!important}
+:root{--ink:#101735;--deep:#07133d;--purple:#173bff;--lav:#d9ff35;--paper:#f5f6fb;--muted:#66708a;--line:#dce1ef}
+.series-kicker,.masthead-sub,.feature-top,.filter-title{color:#d9ff35!important}
+.feature-link{border-color:#d9ff35!important}
+.feature-link b{color:#d9ff35!important}
+.cover-art-image{background:#07133d!important;border-color:#d9ff35!important}
 
 </style></head>
 <body>
