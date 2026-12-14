@@ -1034,6 +1034,37 @@ body.english .mw-brand-copy strong,
 body.english .footer-brand-copy strong{font-family:var(--en)!important;letter-spacing:.04em!important}
 body:not(.english) .mw-brand-copy strong,
 body:not(.english) .footer-brand-copy strong{font-family:var(--ar)!important}
+
+
+/* Language and official-brand consistency pass — December 2026 */
+/* Isolate English text from the surrounding RTL context so punctuation stays at the end. */
+body.english .article h2.en,
+body.english .article .meta .en,
+body.english .article .lead.en,
+body.english .body-copy.en,
+body.english .body-copy.en h3,
+body.english .body-copy.en p,
+body.english .mw-hero-copy,
+body.english .mw-hero-copy h1,
+body.english .mw-hero-copy p,
+body.english .mw-eyebrow,
+body.english .section-header .en {
+ direction:ltr!important;
+ unicode-bidi:isolate!important;
+ text-align:left!important;
+}
+body.english .article h2.en,
+body.english .article .lead.en,
+body.english .body-copy.en { overflow-wrap:break-word; }
+/* The official MAWJA mark is the purple symbol; the wordmark remains white, never yellow. */
+.mw-brand-copy strong .ar,
+.mw-brand-copy strong .en,
+.footer-brand-copy strong .ar,
+.footer-brand-copy strong .en {
+ color:#fff!important;
+}
+.mw-brand-copy small,
+.footer-brand-copy small { color:#c6a5f5!important; }
 </style></head>
 <body>
 <header class="mw-header"><div class="container mw-nav">
@@ -1097,6 +1128,13 @@ function setLanguage(lang,persist=true){
  const home=document.querySelector(".mw-home-link");
  if(home)home.href="index.html?lang="+(english?"en":"ar");
  if(persist){try{localStorage.setItem("site-language",english?"en":"ar");localStorage.setItem("mawja-language",english?"en":"ar")}catch(e){}}
+ /* Keep the selected language in the URL as well as storage so every page transition
+    carries the same language, including when the journal is opened from MAWJA. */
+ try{const url=new URL(window.location.href);url.searchParams.set("lang",english?"en":"ar");history.replaceState({}, "", url.toString());}catch(e){}
+ document.querySelectorAll(".mw-home-link,.mw-brand,.footer-brand").forEach(a=>{
+  a.href="index.html?lang="+(english?"en":"ar");
+  a.setAttribute("aria-label",english?"MAWJA home":"موجة - الصفحة الرئيسية");
+ });
  document.querySelectorAll(".filter").forEach(b=>{const ar=b.querySelector(".ar"),en=b.querySelector(".en");if(ar&&en)b.setAttribute("aria-label",english?en.textContent:ar.textContent);});
 }
 setLanguage(preferredLanguage(),false);
