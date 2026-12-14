@@ -1069,7 +1069,7 @@ body.english .body-copy.en { overflow-wrap:break-word; }
 <body>
 <header class="mw-header"><div class="container mw-nav">
  <a class="mw-brand" href="index.html" aria-label="موجة - الصفحة الرئيسية"><span class="mw-logo-mark" aria-hidden="true"><svg viewBox="0 0 464 649"><defs><linearGradient id="mwBrandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A55D1"/><stop offset=".55" stop-color="#4B0091"/><stop offset="1" stop-color="#1F003D"/></linearGradient></defs><path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#mwBrandGradient)"/><path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="#fff" opacity=".94"/></svg></span><span class="mw-brand-copy"><strong><span class="ar">موجة</span><span class="en">MAWJA</span></strong><small>WAVES OF INNOVATION</small></span></a>
- <div class="mw-nav-actions"><a class="mw-home-link" href="index.html"><span class="ar">الرئيسية</span><span class="en">HOME</span></a><button class="lang" id="langToggle" type="button">English</button></div>
+ <div class="mw-nav-actions"><a class="mw-home-link" href="index.html"><span class="ar">الرئيسية</span><span class="en">HOME</span></a><button class="lang" id="langToggle" type="button" aria-label="Switch to English" aria-pressed="false">English</button></div>
 </div></header>
 <section class="mw-hero">
  <div class="container">
@@ -1125,6 +1125,12 @@ function setLanguage(lang,persist=true){
  document.body.classList.toggle("english",english);
  toggle.textContent=english?"العربية":"English";
  document.title=english?"MAWJA Journal | Ideas & Perspectives":"مقالات موجة | MAWJA Journal";
+ const description=document.querySelector('meta[name="description"]');
+ if(description)description.content=english
+  ?"MAWJA Journal: thoughtful essays on development, peacebuilding, education, media and volunteerism."
+  :"مجلة موجة: مقالات فكرية حول التنمية وبناء السلام والتعليم والإعلام والعمل التطوعي.";
+ toggle.setAttribute("aria-label",english?"Switch to Arabic":"Switch to English");
+ toggle.setAttribute("aria-pressed",english?"true":"false");
  const home=document.querySelector(".mw-home-link");
  if(home)home.href="index.html?lang="+(english?"en":"ar");
  if(persist){try{localStorage.setItem("site-language",english?"en":"ar");localStorage.setItem("mawja-language",english?"en":"ar")}catch(e){}}
