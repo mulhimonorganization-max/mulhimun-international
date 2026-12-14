@@ -646,17 +646,41 @@ footer .container:before{content:"MAWJA";font:900 22px var(--en);letter-spacing:
  .article:first-child .art-head{height:205px!important;min-height:205px!important}
 }
 
+
+/* Brand correction: use the official MAWJA symbol and existing journal artwork. */
+.mw-brand{justify-self:end;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--mw-d)}
+.mw-logo-mark{width:34px;height:42px;display:block;flex:0 0 auto}
+.mw-logo-mark svg{width:100%;height:100%;display:block}
+.mw-brand-copy{display:grid;gap:2px;border-inline-start:1px solid #d9cde5;padding-inline-start:11px}
+.mw-brand-copy strong{font:700 18px var(--ar);line-height:1.2}
+.mw-brand-copy small{font:700 7px var(--en);letter-spacing:1px;color:#766d80;white-space:nowrap}
+.mw-brand-en,.mw-brand-ar,.mw-brand i{display:none!important}
+.mw-hero-visual{background:#1F003D!important;background-image:none!important;position:relative;overflow:hidden}
+.mw-hero-visual>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;display:block}
+.mw-hero-visual:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#1f003d22,#1f003d66),linear-gradient(0deg,#1f003d99,transparent 52%)!important}
+.mw-hero-visual:after{display:none!important}
+.article .art-head{background-image:linear-gradient(0deg,#1f003d55,#1f003d22),url('assets/mawja-cover.svg')!important;background-size:cover!important;background-position:center 40%!important}
+.article .art-head:before{border-color:#ffffffaa!important}
+.article .art-head:after{background:linear-gradient(0deg,#1f003dcc,transparent 80%)!important}
+#article-01 .art-head,#article-02 .art-head,#article-03 .art-head,#article-04 .art-head,#article-05 .art-head{background-position:center 40%!important}
+@media(max-width:700px){
+ .mw-hero-visual{aspect-ratio:16/9!important;min-height:0!important}
+ .mw-hero-visual>img{object-position:center 43%}
+ .mw-brand-copy small{font-size:6px;letter-spacing:.7px}
+ .mw-logo-mark{width:28px;height:36px}
+}
+
 </style></head>
 <body>
 <header class="mw-header"><div class="container mw-nav">
- <a class="mw-brand" href="index.html" aria-label="MAWJA موجة"><span class="mw-brand-en">MAWJA</span><span class="mw-brand-ar">موجة</span><i></i></a>
+ <a class="mw-brand" href="index.html" aria-label="موجة - الصفحة الرئيسية"><span class="mw-logo-mark" aria-hidden="true"><svg viewBox="0 0 464 649"><defs><linearGradient id="mwBrandGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8A55D1"/><stop offset=".55" stop-color="#4B0091"/><stop offset="1" stop-color="#1F003D"/></linearGradient></defs><path d="M369 0 361 5 325 45 300 64 265 82 222 93 214 100 202 182 193 197 129 238 74 284 42 321 18 362 8 389 0 434 0 557 91 648 125 558 148 517 174 482 224 434 374 331 402 302 422 268 455 151 463 94Z" fill="url(#mwBrandGradient)"/><path d="M39 552 C48 455 82 386 147 333 C190 299 247 274 284 234 C314 202 327 154 343 30 C325 70 287 103 238 117 L226 202 C211 230 158 250 111 293 C67 334 43 387 39 552Z" fill="#fff" opacity=".94"/></svg></span><span class="mw-brand-copy"><strong>موجة</strong><small>MAWJA · WAVES OF INNOVATION</small></span></a>
  <nav class="mw-nav-links" id="mwNavLinks"><a href="index.html"><span class="ar">عن منصة موجة</span><span class="en">MAWJA PLATFORM</span></a><a href="#stories"><span class="ar">المقالات</span><span class="en">ARTICLES</span></a><a href="#categories"><span class="ar">التصنيفات</span><span class="en">CATEGORIES</span></a></nav>
  <div class="mw-nav-actions"><a class="mw-back" href="index.html"><span class="ar">العودة إلى موجة</span><span class="en">BACK TO MAWJA</span></a><button class="lang" id="langToggle" type="button">English</button><button class="mw-menu" id="mwMenu" type="button" aria-label="Open navigation">☰</button></div>
 </div></header>
 <section class="mw-hero">
  <div class="container">
   <div class="mw-hero-main">
-   <div class="mw-hero-visual"><span class="mw-visual-label">MAWJA JOURNAL / ISSUE 01</span><span class="mw-visual-index">01—05</span></div>
+   <div class="mw-hero-visual"><img src="assets/mawja-cover.svg" alt="الغلاف التحريري الأصلي لمجلة موجة"><span class="mw-visual-label">MAWJA JOURNAL / ISSUE 01</span><span class="mw-visual-index">01—05</span></div>
    <div class="mw-hero-copy">
     <div class="mw-eyebrow"><span class="ar">مجلة موجة الفكرية</span><span class="en">MAWJA JOURNAL</span><i></i><small>INDEPENDENT IDEAS / 2026</small></div>
     <h1><span class="ar">أفكار <em>تحرّك</em><br>الحوار.</span><span class="en">IDEAS THAT<br><em>MOVE</em> DIALOGUE.</span></h1>
