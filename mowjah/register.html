@@ -13,8 +13,9 @@
 </main>
 <script>
 const copy={ar:{title:"استكشف موجة كزائر",intro:"أهلاً بك في موجة. يمكنك تصفّح المنصة وقراءة المحتوى والاطلاع على الأنشطة دون إنشاء حساب.",guest:"الدخول إلى المنصة كزائر",note:"في هذه المرحلة، التسجيل بالبريد الإلكتروني وتسجيل الدخول باستخدام Google غير متاحين مؤقتاً.",back:"العودة إلى الصفحة الرئيسية",toggle:"EN"},en:{title:"Explore MAWJA as a guest",intro:"Welcome to MAWJA. Browse the platform, read stories and explore activities without creating an account.",guest:"Continue to MAWJA as a guest",note:"At this stage, email registration and Google sign-in are temporarily unavailable.",back:"Back to the homepage",toggle:"العربية"}};
-let lang="ar";function setLang(next){lang=next;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";for(const id of ["title","intro","guest","note","back"])document.getElementById(id).textContent=copy[lang][id];document.getElementById("lang").textContent=copy[lang].toggle}
-document.getElementById("lang").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));setLang("ar");
+function initialLanguage(){try{const q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="ar")return q;const saved=localStorage.getItem("site-language")||localStorage.getItem("mawja-language");return saved==="en"?"en":"ar"}catch(e){return "ar"}}
+let lang=initialLanguage();function setLang(next){lang=next;try{localStorage.setItem("site-language",lang);localStorage.setItem("mawja-language",lang)}catch(e){}document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";for(const id of ["title","intro","guest","note","back"])document.getElementById(id).textContent=copy[lang][id];document.getElementById("lang").textContent=copy[lang].toggle}
+document.getElementById("lang").addEventListener("click",()=>setLang(lang==="ar"?"en":"ar"));setLang(lang);
 </script>
 <script type="module" src="visitor-analytics.js"></script>
 </body></html>
