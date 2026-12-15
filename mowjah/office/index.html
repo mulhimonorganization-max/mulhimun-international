@@ -11,12 +11,24 @@ body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;back
 <a class="brand" href="../index.html">موجة · MAWJA</a><section class="card"><span class="eyebrow">PRIVATE MANAGEMENT PORTAL</span><h1>بوابة إدارة موجة</h1><p class="desc">هذه بوابة دخول لفريق الإدارة. لا يمكن فتح لوحة التحكم إلا بحساب مصادق عليه ومخوّل إدارياً.</p>
 <form id="loginForm"><label class="field" for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required dir="ltr" placeholder="name@example.com">
 <label class="field" for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required dir="ltr" placeholder="••••••••">
-<button id="submit" type="submit">دخول لوحة الإدارة</button></form><div id="status" class="status" role="status" aria-live="polite"></div>
+<button id="submit" type="submit">دخول لوحة الإدارة</button></form><button id="forgot" type="button" style="margin-top:12px;background:#f5f0fb;color:var(--purple)">نسيت كلمة المرور؟</button><div id="status" class="status" role="status" aria-live="polite"></div>
 <p class="hint">الدخول كزائر لا يتأثر بهذه البوابة. لا تشارك كلمة المرور أو رموز التحقق مع أي شخص.</p></section></main>
 <script type="module">
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const sb=createClient('https://ndqedcljxkxzizwrzfbs.supabase.co','sb_publishable_9iNQShBrLbgTBSU4E4VidQ_DWUBkI5u');
-const form=document.getElementById('loginForm'),status=document.getElementById('status'),btn=document.getElementById('submit');
+const form=document.getElementById('loginForm'),status=document.getElementById('status'),btn=document.getElementById('submit'),forgot=document.getElementById('forgot');
+forgot.addEventListener('click',async()=>{
+ const email=document.getElementById('email').value.trim();
+ if(!email){show('اكتب بريدك الإلكتروني أولاً، ثم اضغط نسيت كلمة المرور.');return;}
+ forgot.disabled=true;forgot.textContent='جارٍ إرسال رابط الاستعادة…';
+ try{
+  const redirectTo='https://mulhimonorganization-max.github.io/mulhimun-international/mowjah/office/reset-password.html';
+  const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  show('إذا كان البريد مسجلاً، فسيصلك رابط إعادة تعيين كلمة المرور. افحص صندوق الوارد والرسائل غير المرغوب فيها.');
+ }catch(err){show(err.message||'تعذر إرسال رابط الاستعادة. حاول لاحقاً.');}
+ finally{forgot.disabled=false;forgot.textContent='إعادة إرسال رابط استعادة كلمة المرور';}
+});
 function show(t){status.textContent=t;status.style.display='block'}
 form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='جارٍ التحقق…';status.style.display='none';
 try{const email=document.getElementById('email').value.trim(),password=document.getElementById('password').value;
