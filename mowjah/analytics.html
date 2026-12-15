@@ -15,5 +15,6 @@ const{data,error}=await sb.rpc('get_visitor_stats');if(error){status.textContent
 document.getElementById('views').textContent=fmt(data.total_views);document.getElementById('visitors').textContent=fmt(data.unique_visitors);document.getElementById('todayViews').textContent=fmt(data.today_views);document.getElementById('todayVisitors').textContent=fmt(data.today_visitors);
 const pages=document.getElementById('pages');(data.top_pages||[]).forEach(item=>{const row=document.createElement('div');row.className='page';const path=document.createElement('span');path.textContent=item.page;const count=document.createElement('strong');count.textContent=fmt(item.views);row.append(path,count);pages.append(row)});
 status.textContent='تم تحميل الإحصائيات.';document.getElementById('dashboard').hidden=false}
-document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.href='office/'});\ninit();
+document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();location.href='office/'});
+init();
 </script></body></html>
